@@ -58,9 +58,12 @@ Codeberg, ninguna); una versión que ya está conserva sus notas.
 Los repositorios salen de las direcciones de push del remoto; tea usa el
 login llamado codeberg, salvo que --tea-login diga otro.
 
-Hecha la publicación, aquí solo queda el RPM (en build/rpm/, y su copia en
-dist/, que no guarda nada más): al final se borran build/release/ y
-build/zenodo/, pues las forjas y Zenodo ya tienen lo que había en ellas.
+Hecha la publicación, en dist/ quedan solo el RPM (que packaging/build-rpm.sh
+copia allí y deja también en build/rpm/), el zip y el código fuente del
+depósito (NOMBRE-VERSIÓN-source.tar.gz, de build/zenodo/), cada uno en lugar
+de los de versiones anteriores; al final se borran build/release/ y
+build/zenodo/, pues las forjas y Zenodo ya tienen lo demás (la AppImage, el
+.deb, SHA256SUMS y todas las firmas).
 
 El depósito para Zenodo se reúne en build/zenodo/ después de la etiqueta
 (tools/zenodo.py collect: el árbol de la etiqueta, firmado, con SHA256SUMS y
@@ -86,10 +89,14 @@ sys.path.insert(0, ROOT)
 from pywk.version import NAME, VERSION  # noqa: E402
 
 TAG = f"v{VERSION}"
-# Lo que se publica se hace en build/release/, no en dist/: aquí solo se
-# guarda el RPM (en build/rpm/, y su copia en dist/, que no tiene nada más)
+# Lo que se publica se hace en build/release/, no en dist/: aquí, en dist/,
+# solo se guardan el RPM, el zip y el .tar.gz del código, lo último de cada uno
 OUT = os.path.join("build", "release")
 ZIP = os.path.join(OUT, f"{NAME}-v.{VERSION}.zip")
+SOURCE = os.path.join("build", "zenodo", f"{NAME}-{VERSION}-source.tar.gz")
+# What dist/ keeps besides the RPM, the newest of each kind: (file, pattern of
+# the older ones)
+KEPT = ((ZIP, f"{NAME}-v.*.zip"), (SOURCE, f"{NAME}-*-source.tar.gz"))
 APPIMAGE = os.path.join(OUT, f"{NAME}-v.{VERSION}-x86_64.AppImage")
 #  El .deb que hace packaging/build-deb.py (su REVISION es la 1); su firma,
 #  .deb.asc, la hace tools/sign_release.py con las de los demás archivos
@@ -427,9 +434,12 @@ class Release:
         self.run_plan()
 
     def clean_up(self):
-        """Once all is published: only the RPM stays here (build/rpm/, and
-        its copy in dist/); the rest is on the forges and on Zenodo."""
-        self.plan("Delete what was published from build/ (only the RPM stays)",
+        """Once all is published: dist/ keeps the RPM (copied by build-rpm.sh),
+        the zip and the source tarball, the newest of each; the rest of build/
+        is deleted, as it is on the forges and on Zenodo."""
+        self.plan("Keep the zip and the source tarball in dist/, in place of older ones",
+                  sys.executable, "tools/release.py", "--keep-in-dist")
+        self.plan("Delete what was published from build/ (only the RPM stays there)",
                   "rm", "-rf", OUT, os.path.join("build", "zenodo"))
 
 
@@ -474,13 +484,38 @@ def main(argv=None):
     parser.add_argument("--zenodo", action="store_true",
                         help="(the upload to Zenodo is made always now, unless --no-zenodo: kept "
                              "for older scripts)")
+    parser.add_argument("--keep-in-dist", action="store_true",
+                        help="only copy the zip and the source tarball to dist/, in place of "
+                             "older ones (the release does it at the end)")
     parser.add_argument("-n", "--dry-run", action="store_true", help="only show the commands")
     parser.add_argument("-y", "--yes", action="store_true",
                         help="do not ask before running them")
     args = parser.parse_args(argv)
     if args.notes_file:
         args.notes_file = os.path.abspath(args.notes_file)
+    if args.keep_in_dist:
+        sys.exit(keep_in_dist())
     Release(args)()
+
+
+def keep_in_dist(root: str = ROOT) -> int:
+    """Copies the zip and the source tarball to dist/, deleting their older
+    versions there."""
+    # Copias, no movimientos: la publicación borra build/release/ y
+    # build/zenodo/ después, con todo lo demás.
+    dist = Path(root) / "dist"
+    dist.mkdir(exist_ok=True)
+    for made, pattern in KEPT:
+        source = Path(root) / made
+        if not source.is_file():
+            print(f"release.py: there is no {made}", file=sys.stderr)
+            return 1
+        for old in dist.glob(pattern):
+            if old.name != source.name:
+                old.unlink()
+        shutil.copy2(source, dist / source.name)
+        print(f"Kept {source.name} in dist/")
+    return 0
 
 
 if __name__ == "__main__":

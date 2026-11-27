@@ -33,8 +33,8 @@ import zipfile  # noqa: E402
 from pywk.version import COMMIT_FILE, NAME, VERSION, commit  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # (above tools/)
-#  Adónde va el zip, salvo que --output diga otra cosa (no a dist/, que solo
-#  guarda el RPM)
+#  Adónde va el zip, salvo que --output diga otra cosa (no a dist/: allí lo
+#  copia tools/release.py al final de una publicación)
 DIST = os.path.join(HERE, "build", "release")
 
 #  What is made while the program runs or is edited (as in .gitignore), and
