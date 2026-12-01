@@ -109,7 +109,6 @@ distribuye.
 | GnuPG | firmar el RPM y el `.deb` | `GPL-3.0-or-later` (con partes bajo otras licencias) |
 | copr-cli | enviar el RPM a Copr | `GPL-2.0-or-later` |
 | GitHub CLI (`gh`) | publicar las versiones en GitHub | `MIT` |
-| tea | publicar las versiones en Codeberg | `MIT` |
 | Inkscape | dibujar los iconos a partir del SVG (`tools/icons.py`) | `GPL-2.0-or-later` |
 | Pillow | hacer los iconos `.ico` e `.icns` | `MIT-CMU` |
 | Xvfb (X.Org) | una pantalla oculta para las capturas | `MIT` |

@@ -107,7 +107,6 @@ what is distributed.
 | GnuPG | signing the RPM and the `.deb` | `GPL-3.0-or-later` (with parts under other licences) |
 | copr-cli | sending the RPM to Copr | `GPL-2.0-or-later` |
 | GitHub CLI (`gh`) | publishing the releases on GitHub | `MIT` |
-| tea | publishing the releases on Codeberg | `MIT` |
 | Inkscape | drawing the icons from the SVG (`tools/icons.py`) | `GPL-2.0-or-later` |
 | Pillow | making the `.ico` and `.icns` icons | `MIT-CMU` |
 | Xvfb (X.Org) | a hidden display for the screenshots | `MIT` |
