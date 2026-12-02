@@ -10,10 +10,18 @@ Cada entrada conserva el nombre que tenía su versión.
 La historia de git empieza con la 1.4: las versiones 1.0 a 1.3 se toman de
 las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
-## Sin publicar
+## 1.19 — 2026-12-01
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
   no se mantiene al día.
+- `tools/release.py` manda primero el RPM fuente a Copr y espera la
+  construcción: si falla, no se pone la etiqueta ni se publica nada.
+- La publicación añade el `.deb` al repositorio APT de mis programas
+  (github.com/nivaca/apt), con un índice firmado con la misma clave
+  (`--no-apt` lo omite); los README explican cómo añadir el repositorio.
+- El zip, la AppImage, el `.deb` y `SHA256SUMS` se hacen y se firman en
+  `build/release/`, no en `dist/`, que guarda solo el RPM, el zip y el
+  tar.gz del código más recientes.
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
@@ -25,7 +33,7 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
   `$ZENODO_TOKEN`; `tools/zenodo.py check-token` dice si hay uno.
 
 - `tools/zenodo.py` prepara el depósito de una versión en Zenodo. `collect`
-  deja en `dist/zenodo/` el árbol de la etiqueta como
+  deja en `build/zenodo/` el árbol de la etiqueta como
   `py-wk-VERSIÓN-source.tar.gz`, con su firma, un `SHA256SUMS` del depósito,
   firmado, y la clave pública, y comprueba cada firma con solo esa clave
   (`--packages` añade los archivos de la versión). `upload` lo sube a Zenodo

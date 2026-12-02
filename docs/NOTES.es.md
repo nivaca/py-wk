@@ -1,5 +1,15 @@
 # Notas de las versiones
 
+## 1.19
+
+**Versiones solo en GitHub.** Las versiones se publican solo en GitHub; el repositorio de
+Codeberg ya no se mantiene al día. El guion de publicación manda primero el RPM fuente a
+Copr y espera la construcción, de modo que si falla no se pone la etiqueta ni se publica
+nada. Cada versión se publica también en Zenodo, con un depósito del árbol de la etiqueta,
+firmado, y el `.deb` entra en el repositorio APT de mis programas (github.com/nivaca/apt),
+cuyo índice va firmado con la misma clave. Los archivos de una versión se hacen y se firman
+en `build/release/`; `dist/` guarda solo el RPM, el zip y el tar.gz del código más recientes.
+
 ## 1.18
 
 **Cada versión firmada.** Además del RPM, cada archivo publicado (el zip, el AppImage, el

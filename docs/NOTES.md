@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.19
+
+**Releases on GitHub only.** The releases are published on GitHub alone; the repository
+on Codeberg is no longer kept up to date. The release script sends the source RPM to Copr
+first and waits for the build, so that nothing is tagged or published if it fails. Each
+release is also published on Zenodo, with a deposit of the tag's tree, signed, and the
+`.deb` is added to the APT repository of my programs (github.com/nivaca/apt), whose index
+is signed with the same key. The files of a release are made and signed in
+`build/release/`; `dist/` keeps only the newest RPM, zip and source tarball.
+
 ## 1.18
 
 **Every release signed.** Besides the RPM, each file published (the zip, the AppImage,

@@ -10,10 +10,18 @@ The entries keep the names each version had.
 The git history begins with 1.4: versions 1.0 to 1.3 are taken from the
 release notes in `docs/NOTES.md`, which give no dates.
 
-## Unreleased
+## 1.19 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date.
+- `tools/release.py` sends the source RPM to Copr first and waits for the
+  build: if it fails, nothing is tagged or published.
+- The release adds the `.deb` to the APT repository of my programs
+  (github.com/nivaca/apt), with an index signed by the same key
+  (`--no-apt` leaves it out); the READMEs say how to add the repository.
+- The zip, the AppImage, the `.deb` and `SHA256SUMS` are made and signed
+  in `build/release/`, not in `dist/`, which keeps only the newest RPM,
+  zip and source tarball.
 
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
@@ -25,7 +33,7 @@ release notes in `docs/NOTES.md`, which give no dates.
   check-token` says whether there is one.
 
 - `tools/zenodo.py` prepares the deposit of a release for Zenodo. `collect`
-  puts in `dist/zenodo/` the tree of the tag as
+  puts in `build/zenodo/` the tree of the tag as
   `py-wk-VERSION-source.tar.gz`, with its signature, a signed `SHA256SUMS`
   of the deposit and the public key, and checks every signature with only
   that key (`--packages` adds the files of the release). `upload` sends it

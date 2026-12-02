@@ -8,8 +8,8 @@ py-wk is a small program for reading the English Wiktionary
 or an expression in any language, and it shows the whole Wiktionary
 entry, cleanly formatted, in the terminal or in a desktop window.
 Nicolas Vaughan made it in 2026.  It was called *py-wkt* at first and
-*py-wtk* up to 1.15; the current version is 1.18.  Here I explain how it
-was made, in nine stages.
+*py-wtk* up to 1.15; the current version is 1.19.  Here I explain how it
+was made, in ten stages.
 
 It is meant for people who look up words often: students and teachers
 of languages (Latin, Greek, Spanish, English ...), translators,
@@ -254,6 +254,23 @@ that signed, stops the release.  These were the first automated tests of
 py-wk, and they sign with a key made for them, in a folder of their own,
 never with mine.
 
+10. Copr first, and GitHub only
+-------------------------------
+
+A release used to go out in two places, GitHub and Codeberg, and the
+Copr build came almost at the end, so that a build which failed there
+left a tag and a release already published.  Now the source RPM goes to
+Copr first, and the script waits for it: only if Fedora builds it, and
+its tests pass there, does the tag go on and the rest follow.  The
+releases are now on GitHub only: the repository on Codeberg is no longer
+kept up to date, and the release script lost its Codeberg steps.  Two
+more places get each release now.  The `.deb` goes to the APT repository
+of my programs, with an index signed by the same key, so that Debian and
+Ubuntu can update py-wk with the rest of the system.  And `tools/zenodo.py` deposits the tree of the
+tag on Zenodo, signed, with its own DOI for each version.  The files of
+a release are made in `build/release/`, and `dist/` keeps only the
+newest RPM, zip and source tarball.
+
 Testing
 -------
 
@@ -267,12 +284,15 @@ reads and installs it (forcing the Python dependency), the links in
 `/usr/bin` lead to the launchers, the modules are compiled, the launcher
 gives its message about the old Python, and the package is removed
 without leaving anything; lintian finds only minor warnings (no manual
-pages, for instance).  There are three automated tests (`python3 -m
-pytest`), for the signing of a release: every file and `SHA256SUMS` are
-signed and verify with only the published key, a file changed after it
-was signed does not, nor does a signature checked with another key, and a
-missing file is reported.  They use a key made in the test, never the
-author's.
+pages, for instance).  There are 25 automated tests (`python3 -m
+pytest`), all for the release tools.  Three are for the signing of a
+release: every file and `SHA256SUMS` are signed and verify with only the
+published key, a file changed after it was signed does not, nor does a
+signature checked with another key, and a missing file is reported.
+Twenty check `tools/zenodo.py` against a fake Zenodo that runs in the
+test: the deposit, its signatures, the metadata, and the upload as a new
+version.  Two check that `dist/` keeps only the newest zip and source
+tarball.  They use a key made in the test, never the author's.
 
 For installation and full usage instructions, see the
 [README](../README.md); the changes of each version are in
