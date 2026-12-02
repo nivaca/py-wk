@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 # This file is part of py-wk. See the LICENSE file for details.
-"""Publica una versión de py-wk en GitHub (con gh) y en Codeberg (por su
-API, con tools/codeberg.py): la etiqueta vVERSION (la versión de pywk/__init__.py), firmada, con el
+"""Publica una versión de py-wk en GitHub (con gh): la etiqueta vVERSION
+(la versión de pywk/__init__.py), firmada, con el
 zip, la AppImage, el .deb y el RPM firmado adjuntos (el RPM también va a
 Copr), cada uno con su firma (FILE.asc), con SHA256SUMS y su firma, y con
 la clave pública que los comprueba todos.
@@ -15,7 +15,7 @@ se publica, antes de publicar nada.
     python3 tools/release.py [--redo] [--notes TEXT | --notes-file FILE]
                              [--no-build] [--no-appimage] [--no-deb]
                              [--no-rpm | --no-copr]
-                             [--only github|codeberg] [--dry-run] [--yes]
+                             [--dry-run] [--yes]
 
 En orden, y cada paso solo si hace falta:
 
@@ -35,39 +35,35 @@ En orden, y cada paso solo si hace falta:
 3. salvo con --no-rpm o --no-copr, manda el RPM fuente a Copr (copr-cli
    build, proyecto nivaca/py-wk) y espera el resultado: Copr lo construye
    para cada Fedora del proyecto, corre otra vez las pruebas y lo firma con
-   su propia clave. Si falla, la versión se detiene aquí y nada llega a las
-   forjas. Cada construcción necesita una version-release mayor que la
+   su propia clave. Si falla, la versión se detiene aquí y nada llega a
+   GitHub. Cada construcción necesita una version-release mayor que la
    anterior, así que hay que haber subido la del spec (rpmdev-bumpspec,
    véase packaging/COPR.org);
 4. pone en HEAD la etiqueta vVERSION, firmada con la misma clave (git tag --sign),
    y la comprueba (git tag --verify). Si la etiqueta ya está en otro
    commit, se detiene, salvo que --redo la mueva;
-5. manda main y la etiqueta al remoto (origin, cuyas direcciones de push son
-   GitHub y Codeberg; --redo manda la etiqueta con --force). Si cada forja
-   tiene ya la etiqueta se le pregunta a cada dirección de push, porque puede
-   que el remoto no tenga ninguna dirección de la que traer (fetch);
-6. en cada forja, primero GitHub y después Codeberg, crea la versión de la
-   etiqueta, o conserva la que haya, y le adjunta los archivos, que
-   reemplazan a los del mismo nombre;
+5. manda main y la etiqueta al remoto (origin, cuya dirección de push es
+   GitHub; --redo manda la etiqueta con --force). Si GitHub tiene ya la
+   etiqueta se le pregunta a la dirección de push, porque puede que el
+   remoto no tenga ninguna dirección de la que traer (fetch);
+6. en GitHub crea la versión de la etiqueta, o conserva la que haya, y le
+   adjunta los archivos, que reemplazan a los del mismo nombre;
 7. salvo con --no-apt o --no-deb, añade el paquete de Debian al repositorio APT
    de estos programas, github.com/nivaca/apt, con su herramienta
    (../apt/tools/apt_repo.py: el índice, firmado y comprobado).
 
 Antes de hacer nada, muestra las órdenes que va a correr y pregunta; con --yes
 no pregunta, con --dry-run solo las muestra. Las notas de una versión nueva son
---notes, --notes-file o, si no, las que hace GitHub con los commits (en
-Codeberg, ninguna); una versión que ya está conserva sus notas.
+--notes, --notes-file o, si no, las que hace GitHub con los commits; una
+versión que ya está conserva sus notas.
 
-Los repositorios salen de las direcciones de push del remoto. Para la API de
-Codeberg se usa el token de CODEBERG_TOKEN o, si no, el del login llamado
-codeberg en la configuración de tea (~/.config/tea/config.yml), salvo que
---codeberg-login nombre otro; el programa tea no se usa.
+El repositorio de GitHub sale de la dirección de push del remoto.
 
 Hecha la publicación, en dist/ quedan solo el RPM (que packaging/build-rpm.sh
 copia allí y deja también en build/rpm/), el zip y el código fuente del
 depósito (NOMBRE-VERSIÓN-source.tar.gz, de build/zenodo/), cada uno en lugar
 de los de versiones anteriores; al final se borran build/release/ y
-build/zenodo/, pues las forjas y Zenodo ya tienen lo demás (la AppImage, el
+build/zenodo/, pues GitHub y Zenodo ya tienen lo demás (la AppImage, el
 .deb, SHA256SUMS y todas las firmas).
 
 El depósito para Zenodo se reúne en build/zenodo/ después de la etiqueta
@@ -107,7 +103,6 @@ DEB = os.path.join(OUT, f"{NAME}_{VERSION}-1_all.deb")
 # La herramienta del repositorio APT de estos programas: el proyecto apt, junto a este (github.com/nivaca/apt)
 APT_TOOL = Path(__file__).resolve().parent.parent.parent / "apt" / "tools" / "apt_repo.py"
 BRANCH = "main"
-FORGES = {"github": "github.com", "codeberg": "codeberg.org"}
 SPEC = os.path.join("packaging", f"{NAME}.spec")
 #  The public key published with every release (and the one every
 #  signature is checked against)
@@ -202,9 +197,7 @@ class Release:
 
     # ---- checks --------------------------------------------------------- #
     def check(self):
-        tools = ("git",) + tuple(t for t, f in (("gh", "github"),)
-                                 if f in self.forges)
-        tools += ("gpg",)
+        tools = ("git", "gh", "gpg")
         if self.args.rpm:
             tools += ("rpmbuild",) + (() if self.args.no_copr else ("copr-cli",))
         for tool in tools:
@@ -233,18 +226,14 @@ class Release:
         return self.read("git", "remote", "get-url", "--push", "--all",
                          self.args.remote).split("\n")
 
-    def repos(self) -> dict:
-        """{forge: (owner/name, push address)}, from the remote."""
-        found = {}
+    def repo(self) -> tuple[str, str]:
+        """(owner/name, push address) of GitHub, from the remote."""
         for url in self.push_urls():
-            m = re.search(r"(github\.com|codeberg\.org)[:/]+([^/]+/[^/]+?)(?:\.git)?/?$", url)
+            m = re.search(r"github\.com[:/]+([^/]+/[^/]+?)(?:\.git)?/?$", url)
             if m:
-                found["github" if "github" in m[1] else "codeberg"] = (m[2], url)
-        for forge in self.forges:
-            if forge not in found:
-                sys.exit(f"release.py: the remote {self.args.remote} does not push "
-                         f"to {FORGES[forge]} (git remote -v)")
-        return found
+                return m[1], url
+        sys.exit(f"release.py: the remote {self.args.remote} does not push "
+                 "to github.com (git remote -v)")
 
     # ---- steps ---------------------------------------------------------- #
     def build(self):
@@ -277,7 +266,7 @@ class Release:
         self.files = (signed + [f"{f}.asc" for f in signed]
                       + [SUMS, f"{SUMS}.asc", PUBLIC_KEY])
 
-    def tag(self, repos: dict):
+    def tag(self, url: str):
         head = self.read("git", "rev-parse", "HEAD")
         tagged = self.read("git", "rev-parse", "--verify", "--quiet",
                            f"refs/tags/{TAG}^{{commit}}", check=False)
@@ -293,32 +282,27 @@ class Release:
                       TAG, "--message", TAG)
             self.plan("Check the signature of the tag", "git", "tag", "--verify", TAG)
         self.plan(f"Push {BRANCH}", "git", "push", self.args.remote, BRANCH)
-        #  With --redo the tag is always pushed with --force (to all the
-        #  push addresses of the remote)
+        #  With --redo the tag is always pushed with --force
         if self.args.redo:
-            self.plan("Push the tag (replacing it on the forges)", "git", "push",
+            self.plan("Push the tag (replacing it on GitHub)", "git", "push",
                       "--force", self.args.remote, f"refs/tags/{TAG}")
             return
-        #  Asked of each forge (the remote may have no address to fetch from)
-        on_forges = []
-        for forge in self.forges:
-            url = repos[forge][1]
-            out = self.read("git", "ls-remote", "--tags", url, f"refs/tags/{TAG}^{{}}",
-                            check=False)
-            there = out.split()[0] if out else ""
-            if there and there != head:
-                sys.exit(f"release.py: on {FORGES[forge]}, {TAG} is the tag of "
-                         f"{there[:7]}; --redo moves it")
-            on_forges.append(there == head)
-        if not all(on_forges):
+        #  Se pregunta a la dirección de push (el remoto puede no tener de dónde traer)
+        out = self.read("git", "ls-remote", "--tags", url, f"refs/tags/{TAG}^{{}}",
+                        check=False)
+        there = out.split()[0] if out else ""
+        if there and there != head:
+            sys.exit(f"release.py: on github.com, {TAG} is the tag of "
+                     f"{there[:7]}; --redo moves it")
+        if there != head:
             self.plan("Push the tag", "git", "push", self.args.remote, f"refs/tags/{TAG}")
 
-    def notes(self, github: bool) -> list[str]:
+    def notes(self) -> list[str]:
         if self.args.notes_file:
             return ["--notes-file", self.args.notes_file]
         if self.args.notes:
             return ["--notes", self.args.notes]
-        return ["--generate-notes"] if github else []
+        return ["--generate-notes"]
 
     def github(self, repo: str):
         exists = subprocess.run(["gh", "release", "view", TAG, "--repo", repo],
@@ -329,35 +313,8 @@ class Release:
                       "--repo", repo)
         else:
             self.plan("GitHub: make the release", "gh", "release", "create", TAG,
-                      *self.files, "--title", TAG, "--verify-tag", *self.notes(True),
+                      *self.files, "--title", TAG, "--verify-tag", *self.notes(),
                       "--repo", repo)
-
-    def codeberg(self, repo: str):
-        """The release on Codeberg, by its API (tools/codeberg.py, not tea): made
-        if it is not there, else its files replaced (those of the same name are
-        deleted first)."""
-        sys.path.insert(0, os.path.join(ROOT, "tools"))
-        import codeberg
-
-        codeberg.LOGIN = self.args.codeberg_login
-        #  Se mira ya (solo se lee) si el repositorio y la versión existen
-        try:
-            codeberg.call("GET", f"/repos/{repo}")
-            exists = codeberg.release(repo, TAG) is not None
-        except codeberg.CodebergError as e:
-            if ": 404 " in str(e):
-                sys.exit(f"release.py: Codeberg has no repository {repo}, or the login "
-                         f"{self.args.codeberg_login!r} cannot see it (make it on "
-                         "codeberg.org first, or use --only github)")
-            sys.exit(f"release.py: Codeberg: {e}")
-        tool = [sys.executable, os.path.join("tools", "codeberg.py"), "--repo", repo,
-                "--login", self.args.codeberg_login]
-        if exists:
-            self.plan("Codeberg: attach the files to the release (replacing those of the "
-                      "same name)", *tool, "upload", TAG, *self.files)
-        else:
-            self.plan("Codeberg: make the release", *tool, "create", TAG, "--title", TAG,
-                      *self.notes(False), *self.files)
 
     def copr(self):
         if self.args.no_build and not os.path.isfile(os.path.join(ROOT, srpm())):
@@ -395,7 +352,6 @@ class Release:
 
     def __call__(self):
         args = self.args
-        self.forges = [args.only] if args.only else ["github", "codeberg"]
         self.files = [ZIP] + ([] if args.no_appimage else [APPIMAGE])
         if not args.no_deb:
             self.files += [DEB]
@@ -404,16 +360,15 @@ class Release:
             self.files += [rpm()]
         self.files += [PUBLIC_KEY]
         self.check()
-        repos = self.repos()
+        repo, url = self.repo()
         self.build()
         self.sign()
-        #  Copr va primero: si su construcción falla, nada llega a las forjas
+        #  Copr va primero: si su construcción falla, nada llega a GitHub
         if args.rpm and not args.no_copr:
             self.copr()
-        self.tag(repos)
+        self.tag(url)
         self.zenodo_collect()
-        for forge in self.forges:
-            getattr(self, forge)(repos[forge][0])
+        self.github(repo)
         if not args.no_deb and not args.no_apt:
             self.apt()
         self.zenodo_upload()
@@ -423,7 +378,7 @@ class Release:
     def clean_up(self):
         """Once all is published: dist/ keeps the RPM (copied by build-rpm.sh),
         the zip and the source tarball, the newest of each; the rest of build/
-        is deleted, as it is on the forges and on Zenodo."""
+        is deleted, as it is on GitHub and on Zenodo."""
         self.plan("Keep the zip and the source tarball in dist/, in place of older ones",
                   sys.executable, "tools/release.py", "--keep-in-dist")
         self.plan("Delete what was published from build/ (only the RPM stays there)",
@@ -433,11 +388,11 @@ class Release:
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="tools/release.py",
-        description=f"Publish {TAG} on GitHub and Codeberg, with the zip, the AppImage, "
+        description=f"Publish {TAG} on GitHub, with the zip, the AppImage, "
                     "the .deb and the RPM (which goes to Copr too), all signed.")
     parser.add_argument("--redo", action="store_true",
                         help=f"move {TAG} to HEAD if it is on another commit (here and "
-                             "on the forges), and replace the files of the releases")
+                             "on GitHub), and replace the files of the releases")
     notes = parser.add_mutually_exclusive_group()
     notes.add_argument("--notes", metavar="TEXT", help="the notes of a new release")
     notes.add_argument("--notes-file", metavar="FILE",
@@ -457,13 +412,8 @@ def main(argv=None):
                         help="do not send the RPM to Copr")
     parser.add_argument("--no-apt", action="store_true",
                         help="don't add the Debian package to the APT repository (github.com/nivaca/apt)")
-    parser.add_argument("--only", choices=("github", "codeberg"),
-                        help="publish on one forge only")
     parser.add_argument("--remote", default="origin",
                         help="the remote to push to (default: origin)")
-    parser.add_argument("--codeberg-login", "--tea-login", default="codeberg",
-                        help="the login in tea's configuration whose token is used for "
-                             "Codeberg's API (default: codeberg)")
     parser.add_argument("--no-zenodo", action="store_true",
                         help="don't upload build/zenodo/ to Zenodo (by default it is uploaded and "
                              "published, with the token in $ZENODO_TOKEN or the keyring)")

@@ -38,7 +38,7 @@ Desde la versión 1.2, los enlaces de una entrada funcionan en los tres programa
 
 El programa se distribuye como un zip (o un clon del repositorio) para cualquier sistema con Python 3.15 o posterior, con tres lanzadores que se enlazan en el `PATH`; como un AppImage para Linux, que lleva su propio Python, y, desde la 1.7, como un paquete RPM para Fedora, en Copr y, firmado, con cada versión publicada, que usa el Python y el Tk del sistema, y, desde la 1.17, como un `.deb` para Debian y Ubuntu, que instala lo mismo. El zip y el AppImage llevan el commit del que se hicieron, que muestran `--version` y *About*.
 
-Los guiones de `tools/` generan el zip y el AppImage, publican las versiones, toman las capturas del README y regeneran los iconos a partir de un único SVG. `tools/release.py` publica cada versión en GitHub y en Codeberg, con el zip, el AppImage y el `.deb` y el RPM firmados (que genera `packaging/`); el RPM va también a Copr.
+Los guiones de `tools/` generan el zip y el AppImage, publican las versiones, toman las capturas del README y regeneran los iconos a partir de un único SVG. `tools/release.py` publica cada versión en GitHub, con el zip, el AppImage y el `.deb` y el RPM firmados (que genera `packaging/`); el RPM va antes a Copr y, si falla allí, no se publica nada.
 
 ### El paquete .deb
 
@@ -58,7 +58,7 @@ Necesita conexión a internet para descargar las páginas, aunque las que ya est
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15, y con git, con repositorios en GitHub y Codeberg (`nivaca/py-wk`; las direcciones viejas, `nivaca/py-wtk`, llevan allí). El RPM se publica en Copr, en el proyecto `nivaca/py-wk` (hasta la 1.15, `nivaca/py-wtk`, pues Copr no permite renombrar un proyecto). Cada versión se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar, `tools/sign_release.py` comprueba cada firma con la clave pública que va con la versión.
+Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15, y con git, con su repositorio en GitHub (`nivaca/py-wk`; la dirección vieja, `nivaca/py-wtk`, lleva allí). El RPM se publica en Copr, en el proyecto `nivaca/py-wk` (hasta la 1.15, `nivaca/py-wtk`, pues Copr no permite renombrar un proyecto). Cada versión se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar, `tools/sign_release.py` comprueba cada firma con la clave pública que va con la versión.
 
 Para usarlo no hay que instalar nada: se descarga el AppImage y se ejecuta, o se descomprime el zip y se ejecutan sus lanzadores (`py-wk`, `py-wk-tui`, `py-wk-gui`). Si se quiere, `python3 py-wk-install.py` añade accesos al menú de aplicaciones, con su icono y sin permisos de administrador. Los ajustes quedan en la carpeta de configuración del usuario (`~/.config/py-wk/config.toml` en Linux) y la caché en su carpeta de caché (`~/.cache/py-wk` en Linux).
 

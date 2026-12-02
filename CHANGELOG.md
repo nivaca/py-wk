@@ -3,7 +3,6 @@
 All notable changes to py-wk (called py-wtk up to 1.15, and py-wkt before
 1.4). The releases, with the zip, the AppImage, the signed RPM and (since
 1.17) the signed `.deb`, are on
-[Codeberg](https://codeberg.org/nivaca/py-wk/releases) and
 [GitHub](https://github.com/nivaca/py-wk/releases); the RPM
 is also on [Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wk/)
 (up to 1.15, in [nivaca/py-wtk](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/)).
@@ -12,6 +11,9 @@ The git history begins with 1.4: versions 1.0 to 1.3 are taken from the
 release notes in `docs/NOTES.md`, which give no dates.
 
 ## Unreleased
+
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date.
 
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
