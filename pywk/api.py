@@ -11,6 +11,7 @@ import json
 import os
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -18,7 +19,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import __version__
-from .dom import Node, parse_html
+from .dom import ENTRY_TAG, VARIANT_TAG, Node, parse_html
 
 BASE = "https://en.wiktionary.org"
 WIKI = BASE + "/wiki/"
@@ -122,6 +123,47 @@ def search(query: str, limit: int = 10) -> list[str]:
     return data[1] if len(data) > 1 else []
 
 
+def strip_accents(s: str) -> str:
+    """El texto sin acentos ni otros diacríticos ('apóstrofo' -> 'apostrofo')."""
+    return unicodedata.normalize("NFC", "".join(
+        c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)))
+
+
+def is_accent_variant(title: str, word: str) -> bool:
+    """Whether TITLE is WORD with other accents (same letters, same case)."""
+    return title != word and strip_accents(title) == strip_accents(word)
+
+
+def see_also_variants(root: Node, word: str) -> list[str]:
+    """Las páginas que la línea «See also» de una página nombra y que solo
+    difieren de WORD en los acentos, en su orden."""
+    out: list[str] = []
+    for box in root.iter():
+        if "disambig-see-also" not in box.classes:
+            continue
+        for a in box.iter():
+            href = a.attrs.get("href", "") if a.tag == "a" else ""
+            if not href.startswith("./"):
+                continue
+            # "./apóstrofo" -> "apóstrofo" (sin ancla)
+            title = urllib.parse.unquote(href[2:].split("#")[0]).replace("_", " ")
+            if is_accent_variant(title, word) and title not in out:
+                out.append(title)
+    return out
+
+
+def search_accent_variants(word: str, limit: int = 10) -> list[str]:
+    """Titles that are WORD with other accents, found by the full-text
+    search (it ignores accents, unlike the prefix search)."""
+    params = urllib.parse.urlencode({
+        "action": "query", "list": "search", "srsearch": f'intitle:"{word}"',
+        "srlimit": max(limit, 20), "srnamespace": 0, "srprop": "", "format": "json",
+    })
+    data = json.loads(_get(f"{SEARCH_URL}?{params}", "application/json"))
+    hits = data.get("query", {}).get("search", [])
+    return [h["title"] for h in hits if is_accent_variant(h.get("title", ""), word)][:limit]
+
+
 def suggestions(word: str, limit: int = 8) -> list[str]:
     """Alternatives for a word that has no page; empty on network errors."""
     try:
@@ -136,8 +178,12 @@ class Client:
     max_age_days so that repeated lookups do not hit Wiktionary again."""
 
     def __init__(self, on_fetch: Callable[[str], None] | None = None,
-                 cache_dir: Path | None = None, max_age_days: float = 0):
+                 cache_dir: Path | None = None, max_age_days: float = 0,
+                 accent_variants: bool = False):
         self._cache: dict[str, Node | None] = {}
+        # entry() adds the pages of the same word with other accents
+        self.accent_variants = accent_variants
+        self._variants: dict[str, list[str]] = {}  # word -> sus variantes vistas
         self.on_fetch = on_fetch  # called with the title before a network fetch
         self.cache_dir = Path(cache_dir) / "pages" if cache_dir and max_age_days > 0 else None
         self.max_age = max_age_days * 86400
@@ -198,8 +244,51 @@ class Client:
         except (NotFound, *NetworkError):
             return None
 
+    def entry(self, word: str) -> Node:
+        """La página de WORD y, si accent_variants está activo, las de la
+        misma palabra con otros acentos (apostrofo: apóstrofo, apostrofò),
+        juntas en un nodo ENTRY_TAG.  Raises NotFound only if none exists."""
+        if not self.accent_variants:
+            return self.page(word)
+        try:
+            root = self.page(word)
+        except NotFound:
+            # no page: the search finds the accented ones
+            root = None
+            try:
+                titles = search_accent_variants(word)
+            except NetworkError:
+                titles = []
+        else:
+            titles = see_also_variants(root, word)
+        pages: list[tuple[str, Node]] = []
+        for t in titles:
+            sub = self.subpage(t)
+            if sub is not None:
+                pages.append((t, sub))
+        self._variants[page_title(word)] = [t for t, _ in pages]
+        if root is None and not pages:
+            raise NotFound(word)
+        if not pages:
+            return root
+        # A new node holding the cached ones (they are not changed)
+        merged = Node(ENTRY_TAG)
+        if root is not None:
+            merged.children.append(root)
+        for t, sub in pages:
+            wrap = Node(VARIANT_TAG, {"title": t})
+            wrap.children.append(sub)
+            merged.children.append(wrap)
+        return merged
+
     def forget(self, title: str) -> None:
-        """Drop a page from both caches, so the next request downloads it again."""
+        """Drop a page from both caches, so the next request downloads it
+        again (and the pages of its accent variants with it)."""
+        for other in self._variants.pop(page_title(title), []):
+            self._forget_page(other)
+        self._forget_page(title)
+
+    def _forget_page(self, title: str) -> None:
         key = page_title(title)
         self._cache.pop(key, None)
         path = self._disk_path(key)

@@ -232,7 +232,7 @@ class App:
         if not word:
             return
         try:
-            root = self.client.page(word)
+            root = self.client.entry(word)
         except NotFound:
             self.not_found(word)
             return
@@ -850,8 +850,11 @@ class App:
             self.init_colors()
         elif name == "tui.mouse":
             self.apply_mouse()
-        elif name == "general.cache_days":
+        elif name in ("general.cache_days", "general.accent_variants"):
             self.client = st.client(on_fetch=self.client.on_fetch)
+            if name == "general.accent_variants" and self.page:
+                # la entrada cambia de páginas: se abre de nuevo
+                self.open(self.page.word, push=False, top=self.top)
         self.message = "Saved."
 
     # ---- events ------------------------------------------------------------ #

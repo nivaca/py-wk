@@ -207,8 +207,11 @@ class App:
             self.toggle_toc(save=False)
         elif "gui.contents_width" in changed and self.show_toc.get():
             self.restore_sash()
-        if "general.cache_days" in changed:
+        if changed & {"general.cache_days", "general.accent_variants"}:
             self.client = st.client()
+        if "general.accent_variants" in changed and self.word:
+            # otras páginas que mostrar (o ya no): se vuelve a abrir
+            self.open(self.word, push=False, position=self.text.yview()[0])
         if any(n.startswith("fonts.") for n in changed):
             self.fonts.reload()         # (sends <<FontsChanged>>: re-wraps the text)
         if changed & {"general.languages", "general.preferred_languages",
@@ -612,7 +615,7 @@ class App:
 
         def work():
             try:
-                root = self.client.page(word)
+                root = self.client.entry(word)
             except NotFound:
                 return ("missing", word, suggestions(word, limit=limit))
             return ("ok",) + job(root)
@@ -643,7 +646,7 @@ class App:
         if not self.word:
             return
         try:
-            root = self.client.page(self.word)  # cached
+            root = self.client.entry(self.word)  # cached
         except (NotFound, *NetworkError):
             return
         anchor = self.anchor() if keep_position else None
@@ -671,7 +674,9 @@ class App:
 
     def after_display(self):
         self.root.title(f"{self.word} — {NAME} {VERSION}")
-        self.lang_box.configure(values=["all"] + [l.label() for l in self.languages])
+        # (each language once, also if two pages have it)
+        self.lang_box.configure(values=["all"] + list(dict.fromkeys(
+            l.label() for l in self.languages)))
         if self.view and not self.view.toc:
             self.set_status(no_language_message(self.lang.get(), self.languages))
         else:

@@ -151,6 +151,9 @@ SCHEMA: list[Setting] = [
             "Show translation sections; for big entries this downloads an extra page."),
     Setting("general", "hidden_sections", "list", [], "Hidden sections",
             "Sections never shown, e.g. anagrams, further reading, references."),
+    Setting("general", "accent_variants", "bool", True, "Also other accents",
+            "Show with a word the entries of the same word with other accents or "
+            "diacritics (apostrofo: also apóstrofo and apostrofò)."),
     Setting("general", "search_results", "int", 10, "Search results",
             "How many results and suggestions to show when searching.", min=1, max=50),
     Setting("general", "max_width", "int", 110, "Maximum text width",
@@ -449,4 +452,5 @@ class Settings:
     def client(self, **kw) -> Client:
         """api.Client with the disk cache configured from the settings."""
         days = self["general.cache_days"]
-        return Client(cache_dir=cache_dir() if days else None, max_age_days=days, **kw)
+        return Client(cache_dir=cache_dir() if days else None, max_age_days=days,
+                      accent_variants=self["general.accent_variants"], **kw)

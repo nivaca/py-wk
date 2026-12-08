@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .dom import Node, heading_of
+from .dom import ENTRY_TAG, VARIANT_TAG, Node, heading_of
 from .text import clean_inline
 
 PARTS_OF_SPEECH = {
@@ -37,9 +37,15 @@ class Language:
     name: str      # "Latin"
     code: str      # "la" (may be empty if the page gives none)
     section: Node  # the <section> under the language's h2
+    page: str = ""  # otra página (la palabra con otros acentos); "" = la buscada
 
     def label(self) -> str:
         return f"{self.name} ({self.code})" if self.code else self.name
+
+    def heading(self) -> str:
+        """El nombre en el índice: 'Spanish', o 'Spanish (apóstrofo)' si
+        viene de otra página."""
+        return f"{self.name} ({self.page})" if self.page else self.name
 
 
 def norm_title(s: str) -> str:
@@ -48,7 +54,12 @@ def norm_title(s: str) -> str:
 
 
 def language_sections(root: Node) -> list[Language]:
-    """One Language per h2 section of the page, in page order."""
+    """One Language per h2 section of the page, in page order.  For an entry
+    joined by Client.entry, those of each of its pages, in turn."""
+    if root.tag == ENTRY_TAG:
+        return [l for c in root.children for l in language_sections(c)]
+    # una variante: la página va envuelta en un nodo con su título
+    page = root.attrs.get("title", "") if root.tag == VARIANT_TAG else ""
     out = []
     for sec in root.iter():
         if sec.tag != "section":
@@ -57,7 +68,7 @@ def language_sections(root: Node) -> list[Language]:
         if h is None or h.tag != "h2":
             continue
         hw = sec.find(lambda n: "headword" in n.classes and n.attrs.get("lang"))
-        out.append(Language(clean_inline(h.text()), hw.attrs["lang"] if hw else "", sec))
+        out.append(Language(clean_inline(h.text()), hw.attrs["lang"] if hw else "", sec, page))
     return out
 
 
@@ -89,7 +100,8 @@ def select_languages(langs: list[Language], spec: str,
 
 
 def available_languages(langs: list[Language]) -> str:
-    return ", ".join(l.label() for l in langs)
+    # each language once, also if two pages have it
+    return ", ".join(dict.fromkeys(l.label() for l in langs))
 
 
 def parse_section_list(s: str | None) -> set[str] | None:

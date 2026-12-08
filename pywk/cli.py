@@ -331,7 +331,7 @@ def main(argv=None) -> int:
     try:
         if args.refresh:
             client.forget(word)
-        root = client.page(word)
+        root = client.entry(word)
     except NotFound:
         print(f"No Wiktionary entry for '{word}'.", file=sys.stderr)
         sugg = suggestions(word, limit=limit)

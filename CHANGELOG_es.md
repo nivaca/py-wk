@@ -10,6 +10,18 @@ Cada entrada conserva el nombre que tenía su versión.
 La historia de git empieza con la 1.4: las versiones 1.0 a 1.3 se toman de
 las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
+## Sin publicar
+
+- Una palabra buscada sin tildes trae también las entradas de la misma
+  palabra con ellas: `apostrofo` muestra, después de sus propias lenguas,
+  el español `apóstrofo` y el italiano `apostrofò`, cada uno bajo su lengua
+  con la palabra al lado. Son las palabras de la línea «See also» de la
+  página que solo difieren en acentos u otros diacríticos (en los dos
+  sentidos); una palabra sin página propia (`murcielago`) se busca con el
+  buscador de Wiktionary, que no tiene en cuenta los acentos. El nuevo
+  ajuste `general.accent_variants` (activo por defecto) lo desactiva. En
+  `--json`, las lenguas de esas otras páginas llevan la clave `"page"`.
+
 ## 1.19 — 2026-12-01
 
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya

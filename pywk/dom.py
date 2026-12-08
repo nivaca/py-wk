@@ -10,6 +10,10 @@ from html.parser import HTMLParser
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
              "meta", "source", "track", "wbr"}
 HEADINGS = ("h2", "h3", "h4", "h5", "h6")
+# Etiquetas de los nodos que arma Client.entry (no son de HTML): la entrada
+# entera, y cada página de la palabra con otros acentos
+ENTRY_TAG = "#entry"
+VARIANT_TAG = "#variant"
 
 
 class Node:

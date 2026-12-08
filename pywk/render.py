@@ -502,8 +502,10 @@ def render_entry(word: str, languages: list[Language], style: Style, width: int,
         r.blank()
         start_toc = len(r.toc)
         lang_lines.append(len(r.lines))
-        toc.append((0, lang.name, len(r.lines)))
-        r.lines.append(style.lang(lang.name) + (style.dim(f"  [{lang.code}]") if lang.code else ""))
+        toc.append((0, lang.heading(), len(r.lines)))
+        # the code, and the page if it is another one ("Spanish  [es]  apóstrofo")
+        r.lines.append(style.lang(lang.name) + (style.dim(f"  [{lang.code}]") if lang.code else "")
+                       + (f"  {style.headword(lang.page)}" if lang.page else ""))
         if opts.include is None:  # content directly under the language heading (rare)
             r.section_body(lang.section, "")
         for c in lang.section.subsections():
@@ -545,5 +547,7 @@ def entry_to_json(languages: list[Language], options: Options | None = None,
     loader = loader if opts.load_subpages else None
     return [{
         "language": lang.name, "code": lang.code,
+        # "page" solo en las de otra página (otros acentos)
+        **({"page": lang.page} if lang.page else {}),
         "sections": [section_to_json(c, opts, loader) for c in lang.section.subsections()],
     } for lang in languages]

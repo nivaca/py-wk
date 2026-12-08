@@ -198,6 +198,7 @@ py-wk rosa -l la -o etymology    # solo algunas secciones
 py-wk house -x translations,quotations,tables   # ocultar algunas secciones
 py-wk hablar -l es -o conjugation
 py-wk ice cream                  # expresiones de varias palabras, sin comillas
+py-wk apostrofo -l es           # sin tildes: da también el español apóstrofo
 py-wk -s recei                   # buscar títulos de páginas
 py-wk house --json               # JSON estructurado, para usar desde otros programas
 py-wk -i                         # pide una palabra tras otra (también: rosa -l la)
@@ -352,6 +353,7 @@ Qué se puede cambiar:
 | `general.show_tables`           | `true`  | tablas de declinación y conjugación              |
 | `general.show_translations`     | `true`  | las traducciones (en las entradas grandes son largas) |
 | `general.hidden_sections`       | (vacío) | secciones que nunca se muestran, p. ej. `anagrams, references` |
+| `general.accent_variants`       | `true`  | también la misma palabra con otros acentos (`apostrofo`: `apóstrofo`, `apostrofò`) |
 | `general.search_results`        | `10`    | número de resultados y sugerencias               |
 | `general.max_width`             | `110`   | anchura máxima del texto, en caracteres          |
 | `general.cache_days`            | `1`     | días que se guardan en disco las páginas descargadas (0 = sin caché) |

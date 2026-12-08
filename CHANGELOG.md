@@ -10,6 +10,18 @@ The entries keep the names each version had.
 The git history begins with 1.4: versions 1.0 to 1.3 are taken from the
 release notes in `docs/NOTES.md`, which give no dates.
 
+## Unreleased
+
+- A word looked up without its accents also brings the entries of the
+  same word with them: `apostrofo` shows, after its own languages, the
+  Spanish `apóstrofo` and the Italian `apostrofò`, each under its language
+  with the word beside it. They are the words of the page's "See also" line
+  that differ only in accents or other diacritics (in either direction);
+  a word with no page of its own (`murcielago`) is looked for with the
+  search of Wiktionary, which ignores accents. The new setting
+  `general.accent_variants` (on by default) turns it off. In `--json`,
+  the languages of those other pages carry a `"page"` key.
+
 ## 1.19 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no

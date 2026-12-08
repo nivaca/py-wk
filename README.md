@@ -196,6 +196,7 @@ py-wk rosa -l la -o etymology    # only some sections
 py-wk house -x translations,quotations,tables   # hide some sections
 py-wk hablar -l es -o conjugation
 py-wk ice cream                  # expressions of several words, no quotes needed
+py-wk apostrofo -l es           # without accents: also gives Spanish apóstrofo
 py-wk -s recei                   # search page titles
 py-wk house --json               # structured JSON, for use in other programs
 py-wk -i                         # asks for one word after another (also: rosa -l la)
@@ -343,6 +344,7 @@ What you can change:
 | `general.show_tables`           | `true`  | declension and conjugation tables                |
 | `general.show_translations`     | `true`  | the translations (in big entries they are long)  |
 | `general.hidden_sections`       | (empty) | sections never shown, e.g. `anagrams, references`|
+| `general.accent_variants`       | `true`  | also the same word with other accents (`apostrofo`: `apóstrofo`, `apostrofò`) |
 | `general.search_results`        | `10`    | number of results and suggestions                |
 | `general.max_width`             | `110`   | maximum width of the text, in characters         |
 | `general.cache_days`            | `1`     | days that the downloaded pages stay on disk (0 = no cache) |
