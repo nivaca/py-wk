@@ -97,9 +97,9 @@ def warn(message: str) -> None:
 def print_settings(st: Settings, style: Style):
     print(style.title(f"{NAME} {VERSION}: settings"))
     print(style.dim(f"# {st.path}" + ("" if st.path.exists() else " (not created yet: all defaults)")))
-    for section, title in SECTION_TITLES.items():
+    for section, heading in SECTION_TITLES.items():
         print()
-        print(style.lang(title))
+        print(style.lang(heading))
         for s in st.visible(section):
             value = s.format(st[s.name]) or '""'
             mark = "" if st.is_default(s.name) else style.h3("  (changed)")

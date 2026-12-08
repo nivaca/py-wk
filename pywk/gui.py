@@ -732,11 +732,11 @@ class App:
         self.toc_order = []
         parents: list[str] = [""]
         many = len([1 for d, _, _ in self.view.toc if d == 0]) > 3
-        for depth, title, line in self.view.toc:
+        for depth, heading, line in self.view.toc:
             del parents[depth + 1:]
             while len(parents) < depth + 1:
                 parents.append(parents[-1])
-            iid = tree.insert(parents[depth], "end", text=title,
+            iid = tree.insert(parents[depth], "end", text=heading,
                               open=(depth == 0) or not many)
             parents.append(iid)
             self.toc_items[iid] = line

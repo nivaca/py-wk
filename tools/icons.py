@@ -27,7 +27,6 @@ Si no hay Flatpak, se usa el inkscape del PATH.
 """
 
 import argparse
-import os
 import shutil
 import subprocess
 import sys

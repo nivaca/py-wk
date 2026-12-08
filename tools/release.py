@@ -66,8 +66,8 @@ El repositorio de GitHub sale de la dirección de push del remoto.
 Hecha la publicación, en dist/ quedan solo el RPM (que packaging/build-rpm.sh
 copia allí y deja también en build/rpm/), el zip y el código fuente del
 depósito (NOMBRE-VERSIÓN-source.tar.gz, de build/zenodo/), cada uno en lugar
-de los de versiones anteriores; al final se borran build/release/ y
-build/zenodo/, pues GitHub y Zenodo ya tienen lo demás (la AppImage, el
+de los de versiones anteriores; al final se borran build/release/,
+build/zenodo/ y build/deb/, pues GitHub y Zenodo ya tienen lo demás (la AppImage, el
 .deb, SHA256SUMS y todas las firmas).
 
 El depósito para Zenodo se reúne en build/zenodo/ después de la etiqueta
@@ -399,8 +399,9 @@ class Release:
         is deleted, as it is on GitHub and on Zenodo."""
         self.plan("Keep the zip and the source tarball in dist/, in place of older ones",
                   sys.executable, "tools/release.py", "--keep-in-dist")
+        #  build/deb/: la copia del .deb que deja build-deb.py (GitHub ya la tiene)
         self.plan("Delete what was published from build/ (only the RPM stays there)",
-                  "rm", "-rf", OUT, os.path.join("build", "zenodo"))
+                  "rm", "-rf", OUT, os.path.join("build", "zenodo"), os.path.join("build", "deb"))
 
 
 def main(argv=None):
