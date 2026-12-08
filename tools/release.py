@@ -111,6 +111,11 @@ SUMS = os.path.join(OUT, "SHA256SUMS")
 COPR_PROJECT = NAME             # (of the copr-cli user, nivaca)
 
 
+#  Quien firma la etiqueta lleva el correo de la clave, para que
+#  GitHub la muestre como verificada (no cambia el de los commits)
+TAGGER = ("-c", "user.email=nicolasvaughan@proton.me")
+
+
 def zenodo_token() -> bool:
     """Whether tools/zenodo.py finds a Zenodo token, in $ZENODO_TOKEN or
     in the desktop keyring (secret-tool)."""
@@ -278,7 +283,7 @@ class Release:
                      "of the releases)")
         else:
             self.plan("Move the tag to HEAD, signed" if tagged else "Tag HEAD, signed",
-                      "git", "tag", "--force", "--sign", "--local-user", signing_key(),
+                      "git", *TAGGER, "tag", "--force", "--sign", "--local-user", signing_key(),
                       TAG, "--message", TAG)
             self.plan("Check the signature of the tag", "git", "tag", "--verify", TAG)
         self.plan(f"Push {BRANCH}", "git", "push", self.args.remote, BRANCH)
