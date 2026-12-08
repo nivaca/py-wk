@@ -10,6 +10,13 @@ Cada entrada conserva el nombre que tenía su versión.
 La historia de git empieza con la 1.4: las versiones 1.0 a 1.3 se toman de
 las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
+## Sin publicar
+
+- El guion de publicación (`tools/release.py`) pone la etiqueta con
+  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
+  quien etiqueta, para que GitHub la muestre como verificada; los commits
+  conservan la suya.
+
 ## 1.20 — 2026-12-08
 
 - Una palabra buscada sin tildes trae también las entradas de la misma
