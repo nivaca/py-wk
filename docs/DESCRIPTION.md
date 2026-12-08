@@ -8,8 +8,8 @@ py-wk is a small program for reading the English Wiktionary
 or an expression in any language, and it shows the whole Wiktionary
 entry, cleanly formatted, in the terminal or in a desktop window.
 Nicolas Vaughan made it in 2026.  It was called *py-wkt* at first and
-*py-wtk* up to 1.15; the current version is 1.19.  Here I explain how it
-was made, in ten stages.
+*py-wtk* up to 1.15; the current version is 1.20.  Here I explain how it
+was made, in eleven stages.
 
 It is meant for people who look up words often: students and teachers
 of languages (Latin, Greek, Spanish, English ...), translators,
@@ -271,6 +271,36 @@ tag on Zenodo, signed, with its own DOI for each version.  The files of
 a release are made in `build/release/`, and `dist/` keeps only the
 newest RPM, zip and source tarball.
 
+11. Words without their accents
+-------------------------------
+
+I often type a Spanish word without its accents, out of haste or
+because the keyboard is an English one, and Wiktionary keeps each
+spelling on a page of its own: *apostrofo* is the Italian word, and the
+Spanish one is on *apóstrofo*.  The program showed only the first.  Since
+1.20 it also brings the pages of the same word with other accents or
+diacritics, in both directions.  I did not want an extra request for
+every word, so the list comes from the page itself: Wiktionary puts a
+"See also" line at the top of most entries (the `{{also}}` template),
+and the words in it that differ only in their accents are the ones
+fetched; whether they do is decided by taking the accents away
+(Unicode NFD without the combining marks), keeping capitals as they
+are, so *Corazon* is not a variant of *corazon*.  A word with no page
+at all, like *murcielago*, has no such line; for it the program asks the
+full-text search of Wiktionary, which ignores accents (the prefix search
+of the suggestions does not).  The languages of the other pages follow
+those of the word, each with its own spelling beside the name of the
+language, and the filter of languages applies to them as to the rest.
+The cached pages are not changed: the entry is a new tree that holds
+them.  A setting, `general.accent_variants`, turns it off.
+
+In the same version the folder became a uv project, as other programs of
+mine are: `pyproject.toml` and `uv.lock`, to run and test py-wk from the
+source with `uv run`, though it is still installed only from its
+packages and needs nothing outside the standard library.  The tests now
+run at once, each file in a process of its own (`tools/test.py`), and
+the release script runs them first in the environment of `uv.lock`.
+
 Testing
 -------
 
@@ -284,15 +314,22 @@ reads and installs it (forcing the Python dependency), the links in
 `/usr/bin` lead to the launchers, the modules are compiled, the launcher
 gives its message about the old Python, and the package is removed
 without leaving anything; lintian finds only minor warnings (no manual
-pages, for instance).  There are 25 automated tests (`python3 -m
-pytest`), all for the release tools.  Three are for the signing of a
+pages, for instance).  There are 28 automated tests, all with
+unittest, run in parallel by `tools/test.py` (in the uv environment:
+`uv run tools/test.py`).  Three check that `pyproject.toml` and `uv.lock`
+have the version and the Python of the program.  Three are for the signing of a
 release: every file and `SHA256SUMS` are signed and verify with only the
 published key, a file changed after it was signed does not, nor does a
 signature checked with another key, and a missing file is reported.
 Twenty check `tools/zenodo.py` against a fake Zenodo that runs in the
 test: the deposit, its signatures, the metadata, and the upload as a new
 version.  Two check that `dist/` keeps only the newest zip and source
-tarball.  They use a key made in the test, never the author's.
+tarball.  They use a key made in the test, never the author's.  The
+lookup of accent variants was checked by hand against Wiktionary, in the
+three programs: *apostrofo* (with a page and a "See also" line),
+*murcielago* (without a page) and *apóstrofo* (the other direction), with
+the setting on and off.  The repository has 97 files, about 13,900 lines
+of text; the package `pywk/` has about 5,700 lines of Python.
 
 For installation and full usage instructions, see the
 [README](../README.md); the changes of each version are in

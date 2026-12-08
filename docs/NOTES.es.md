@@ -1,5 +1,22 @@
 # Notas de las versiones
 
+## 1.20
+
+**Palabras sin tildes.** Una palabra buscada sin tildes trae también las entradas de la
+misma palabra con ellas: `apostrofo` muestra, después de sus propias lenguas, el español
+*apóstrofo* y el italiano *apostrofò*, cada uno con su grafía junto al nombre de la lengua.
+Son las palabras de la línea «See also» de la página que solo difieren en acentos u otros
+diacríticos, en los dos sentidos; una palabra sin página propia (`murcielago`) se encuentra
+con el buscador del Wiktionary, que no distingue acentos. El filtro de lenguas se aplica a
+ellas como a las demás, y el ajuste `general.accent_variants` lo desactiva. En `--json`,
+las lenguas de las otras páginas llevan la clave `"page"`.
+
+**Un proyecto de uv.** La carpeta tiene ahora `pyproject.toml` y `uv.lock`, para correr y
+probar el programa desde el código (`uv sync`, y luego `uv run ./py-wk PALABRA`); se sigue
+instalando desde sus paquetes y solo necesita la biblioteca estándar de Python. Las pruebas
+corren a la vez (`tools/test.py`), todas con unittest, y el guion de publicación las corre
+primero.
+
 ## 1.19
 
 **Versiones solo en GitHub.** Las versiones se publican solo en GitHub; el repositorio de

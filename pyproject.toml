@@ -9,7 +9,7 @@
 
 [project]
 name = "py-wk"
-version = "1.19"  # the same as __version__ in pywk/__init__.py (a test checks it)
+version = "1.20"  # the same as __version__ in pywk/__init__.py (a test checks it)
 description = "Look up words in the English Wiktionary: command line, terminal interface and window"
 readme = "README.md"
 license = "GPL-3.0-or-later"

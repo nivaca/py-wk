@@ -1,5 +1,21 @@
 # Release notes
 
+## 1.20
+
+**Words without their accents.** A word looked up without its accents also brings the
+entries of the same word with them: `apostrofo` shows, after its own languages, the
+Spanish *apóstrofo* and the Italian *apostrofò*, each with its spelling beside the name of
+the language. They are the words of the page's "See also" line that differ only in accents
+or other diacritics, in either direction; a word with no page of its own (`murcielago`) is
+found with the search of Wiktionary, which ignores accents. The language filter applies to
+them as to the rest, and the setting `general.accent_variants` turns it off. In `--json`,
+the languages of the other pages carry a `"page"` key.
+
+**A uv project.** The folder now has `pyproject.toml` and `uv.lock`, to run and test the
+program from the source (`uv sync`, then `uv run ./py-wk WORD`); it is still installed
+from its packages and needs only the Python standard library. The tests run in parallel
+(`tools/test.py`), all with unittest, and the release script runs them first.
+
 ## 1.19
 
 **Releases on GitHub only.** The releases are published on GitHub alone; the repository
