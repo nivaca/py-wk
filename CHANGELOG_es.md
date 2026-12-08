@@ -21,6 +21,15 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
   buscador de Wiktionary, que no tiene en cuenta los acentos. El nuevo
   ajuste `general.accent_variants` (activo por defecto) lo desactiva. En
   `--json`, las lenguas de esas otras páginas llevan la clave `"page"`.
+- La carpeta es un proyecto de uv (`pyproject.toml`, `uv.lock`): `uv
+  sync`, y luego `uv run ./py-wk PALABRA`, `uv run tools/test.py`… El
+  programa se sigue instalando solo desde sus paquetes, y solo necesita la
+  biblioteca estándar.
+- `tools/test.py` corre las pruebas, cada archivo en un proceso propio, a
+  la vez; todas usan ahora unittest (ya no hace falta pytest), y una nueva
+  revisa que `pyproject.toml` y `uv.lock` tengan la versión y el Python del
+  programa. `tools/release.py` las corre primero, en el entorno de uv
+  (`--no-tests` las omite).
 
 ## 1.19 — 2026-12-01
 

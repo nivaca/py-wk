@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
+# This file is part of py-wk. See the LICENSE file for details.
+#
+# Para correr py-wk desde la carpeta con uv: uv sync, y luego uv run ./py-wk PALABRA,
+# uv run ./py-wk-tui, uv run ./py-wk-gui, uv run tools/test.py (las pruebas)… El
+# programa no se instala como paquete de Python (package = false): se publica como
+# RPM, .deb, AppImage y zip con py-wk-install.py. Solo usa la biblioteca estándar.
+
+[project]
+name = "py-wk"
+version = "1.19"  # the same as __version__ in pywk/__init__.py (a test checks it)
+description = "Look up words in the English Wiktionary: command line, terminal interface and window"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Nicolas Vaughan", email = "nicolasvaughan@proton.me" }]
+# the same as MIN_PYTHON in pywk/version.py (a test checks it)
+requires-python = ">=3.15"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/nivaca/py-wk"
+Source = "https://github.com/nivaca/py-wk"
+Changelog = "https://github.com/nivaca/py-wk/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pyflakes>=3.2"]
+
+[tool.uv]
+package = false

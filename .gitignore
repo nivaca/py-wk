@@ -11,3 +11,5 @@ dist/
 /COMMIT
 # The RPM (packaging/build-rpm.sh)
 /build/
+# The environment of uv (uv sync)
+.venv/

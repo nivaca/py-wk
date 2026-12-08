@@ -21,6 +21,14 @@ release notes in `docs/NOTES.md`, which give no dates.
   search of Wiktionary, which ignores accents. The new setting
   `general.accent_variants` (on by default) turns it off. In `--json`,
   the languages of those other pages carry a `"page"` key.
+- The folder is a uv project (`pyproject.toml`, `uv.lock`): `uv sync`, then
+  `uv run ./py-wk WORD`, `uv run tools/test.py`… The program is still
+  installed only from its packages, and needs only the standard library.
+- `tools/test.py` runs the tests, each file in a process of its own, at
+  once; they all use unittest now (pytest is no longer needed), and a new
+  one checks that `pyproject.toml` and `uv.lock` have the program's
+  version and Python. `tools/release.py` runs them first, in the uv
+  environment (`--no-tests` skips them).
 
 ## 1.19 — 2026-12-01
 

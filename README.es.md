@@ -439,18 +439,37 @@ pywk/
   gui.py      py-wk-gui
   version.py  nombre, versión, commit del que se hizo, Python necesario
 icons/        los iconos (Linux, macOS, Windows)
+tests/        las pruebas (las corre tools/test.py)
+pyproject.toml, uv.lock       el proyecto de uv, para correr y probar desde el código
 ```
 
 ## Para desarrolladores
 
-Cinco scripts, en `tools/`, generan los paquetes, publican las versiones, toman las capturas y
+La carpeta del programa es también un proyecto de [uv](https://docs.astral.sh/uv/)
+(`pyproject.toml`, con las versiones fijadas en `uv.lock`), para correrlo y probarlo desde
+el código sin instalarlo. py-wk no necesita nada fuera de la biblioteca estándar de Python;
+uv solo hace un `.venv` con el Python del proyecto y pyflakes, para revisar el código. No se
+instala como paquete de Python (`package = false`): el RPM, el `.deb`, la AppImage y el zip
+son las maneras de instalarlo.
+
+```sh
+uv sync                          # hace .venv
+uv run ./py-wk apostrofo         # la línea de comandos
+uv run ./py-wk-tui               # la interfaz de terminal
+uv run ./py-wk-gui               # la ventana
+uv run tools/test.py             # las pruebas, cada archivo en un proceso propio, a la vez
+uv run pyflakes pywk tools tests # la revisión del código
+```
+
+Los scripts de `tools/` generan los paquetes, publican las versiones, toman las capturas y
 generan los iconos. No van dentro de los paquetes.
 
 | Script                     | Qué hace                                                       |
 |----------------------------|----------------------------------------------------------------|
+| `tools/test.py`            | corre las pruebas (`tests/`, con unittest), cada archivo en un proceso propio, tantos a la vez como procesadores haya, primero los más lentos. `-v` muestra cada archivo al terminar; nombres o patrones eligen cuáles. |
 | `tools/bundle-zip.py`      | genera `build/release/py-wk-v.VERSIÓN.zip`: el programa, los iconos y los documentos, sin archivos ocultos, `__pycache__` ni las herramientas, con un archivo `COMMIT` (que muestran `--version` y *About*). `--list` solo lista los archivos. |
 | `tools/bundle-appimage.py` | genera `build/release/py-wk-v.VERSIÓN-x86_64.AppImage`, con un Python propio (de [python-appimage](https://github.com/niess/python-appimage)) y el programa como en el zip. La primera vez descarga ese Python y [appimagetool](https://github.com/AppImage/appimagetool) en `~/.cache/py-wk-build`; `--python` y `--appimagetool` permiten indicarlos. |
-| `tools/release.py`         | publica la etiqueta `vVERSIÓN` en GitHub (`gh`) con el zip, el AppImage, el `.deb` (`--no-deb` lo omite) y el RPM firmado (`--no-rpm` lo omite), que antes envía a Copr (`copr-cli`, que espera la construcción; `--no-copr` lo omite), de modo que nada llega a GitHub si allí falla: los genera, firma cada uno (`tools/sign_release.py`: `ARCHIVO.asc`, `SHA256SUMS` y su firma, comprobadas todas con solo la clave publicada), pone una etiqueta firmada, sube y crea o actualiza la versión, con la clave pública. Todo, salvo el RPM, se hace en `build/release/` (el depósito para Zenodo en `build/zenodo/`), y las dos carpetas se borran al final, una vez publicado: solo se guarda el RPM, en `build/rpm/` y su copia en `dist/`. Muestra antes los comandos y pregunta; `--dry-run` solo los muestra. Véase `--help`. |
+| `tools/release.py`         | corre primero las pruebas en el entorno de uv (`uv sync --locked`, que también revisa que `uv.lock` siga a `pyproject.toml`, y `uv run --locked tools/test.py`; `--no-tests` las omite), y luego publica la etiqueta `vVERSIÓN` en GitHub (`gh`) con el zip, el AppImage, el `.deb` (`--no-deb` lo omite) y el RPM firmado (`--no-rpm` lo omite), que antes envía a Copr (`copr-cli`, que espera la construcción; `--no-copr` lo omite), de modo que nada llega a GitHub si allí falla: los genera, firma cada uno (`tools/sign_release.py`: `ARCHIVO.asc`, `SHA256SUMS` y su firma, comprobadas todas con solo la clave publicada), pone una etiqueta firmada, sube y crea o actualiza la versión, con la clave pública. Todo, salvo el RPM, se hace en `build/release/` (el depósito para Zenodo en `build/zenodo/`), y las dos carpetas se borran al final, una vez publicado: solo se guarda el RPM, en `build/rpm/` y su copia en `dist/`. Muestra antes los comandos y pregunta; `--dry-run` solo los muestra. Véase `--help`. |
 | `tools/screenshots.py`     | toma las capturas de los tres programas en `docs/img/` (la ventana clara y oscura), con ajustes y caché propios, de modo que no toca los tuyos. Necesita tmux, ImageMagick, Chrome o Chromium, y Xvfb o una pantalla. |
 | `tools/icons.py`           | genera de nuevo todos los iconos a partir de `icons/py-wk.svg`: los PNG y los iconos de Linux, macOS y Windows. Cada tamaño lo dibuja Inkscape (también como Flatpak) a partir del SVG; el `.icns` y el `.ico` se montan con Pillow. `--dry-run` solo muestra cómo se ejecutaría Inkscape. |
 
@@ -465,8 +484,9 @@ más que la biblioteca estándar de Python, de modo que también se puede hacer 
 Instala los mismos archivos que el RPM. `--sign` añade una firma aparte (`.deb.asc`) con la
 misma clave.
 
-La versión está en `pywk/__init__.py`, y la del RPM en `packaging/py-wk.spec`
-(`rpmdev-bumpspec -n X.Y`).
+La versión está en `pywk/__init__.py` y en `pyproject.toml` (luego `uv lock`, para
+`uv.lock`; una prueba revisa que las tres coincidan), y la del RPM en
+`packaging/py-wk.spec` (`rpmdev-bumpspec -n X.Y`).
 
 ## Notas
 

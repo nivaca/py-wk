@@ -7,19 +7,22 @@ una clave hecha aquí, en un GNUPGHOME de la prueba: nunca la del usuario."""
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import unittest
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import sign_release  # noqa: E402
 
-pytestmark = pytest.mark.skipif(not shutil.which("gpg") or sys.platform == "win32", reason="needs gpg")
+GPG_ENV = {"PATH": "/usr/bin:/bin"}
 
 
 def make_key(home: Path, name: str) -> tuple[str, Path]:
@@ -37,48 +40,67 @@ def make_key(home: Path, name: str) -> tuple[str, Path]:
     return fpr, public
 
 
-@pytest.fixture
-def keys(tmp_path, monkeypatch):
-    home = tmp_path / "gnupg"
-    fpr, public = make_key(home, "release")
-    monkeypatch.setenv("GNUPGHOME", str(home))
-    yield fpr, public
-    subprocess.run(["gpgconf", "--kill", "all"], env={"GNUPGHOME": str(home), "PATH": "/usr/bin:/bin"},
+def kill_agent(home: Path) -> None:
+    # el gpg-agent de la prueba no debe quedar corriendo
+    subprocess.run(["gpgconf", "--kill", "all"], env={**GPG_ENV, "GNUPGHOME": str(home)},
                    capture_output=True)
 
 
-def test_every_file_signed_and_checked(tmp_path, keys):
-    fpr, public = keys
-    files = []
-    for name, data in (("app.whl", b"wheel"), ("app.zip", b"zip"), ("app.rpm", b"rpm")):
-        (tmp_path / name).write_bytes(data)
-        files.append(tmp_path / name)
-    sums = tmp_path / "SHA256SUMS"
-    assert sign_release.main(["--key", fpr, "--public", str(public), "--sums", str(sums), *map(str, files)]) == 0
-    assert sums.read_text() == "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in files)
-    for f in files + [sums]:
-        assert f.with_name(f.name + ".asc").read_text().startswith("-----BEGIN PGP SIGNATURE-----")
-    assert sign_release.verify(files + [sums], public) == []
-    # (a file changed after it was signed: its signature is bad)
-    files[0].write_bytes(b"wheel, changed")
-    (bad,) = sign_release.verify(files, public)
-    assert bad.startswith("app.whl:")
+@unittest.skipIf(not shutil.which("gpg") or sys.platform == "win32", "needs gpg")
+class SignReleaseTest(unittest.TestCase):
+
+    def setUp(self):
+        # Bajo /tmp: el socket de gpg-agent no cabe en una ruta larga
+        self.tmp = Path(tempfile.mkdtemp(prefix="pywk-sign-", dir="/tmp"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        home = self.tmp / "gnupg"
+        self.fpr, self.public = make_key(home, "release")
+        self.addCleanup(kill_agent, home)
+        # GNUPGHOME of the test, never the real one
+        old = os.environ.get("GNUPGHOME")
+        os.environ["GNUPGHOME"] = str(home)
+        self.addCleanup(lambda: os.environ.pop("GNUPGHOME") if old is None
+                        else os.environ.__setitem__("GNUPGHOME", old))
+
+    def test_every_file_signed_and_checked(self):
+        files = []
+        for name, data in (("app.whl", b"wheel"), ("app.zip", b"zip"), ("app.rpm", b"rpm")):
+            (self.tmp / name).write_bytes(data)
+            files.append(self.tmp / name)
+        sums = self.tmp / "SHA256SUMS"
+        self.assertEqual(sign_release.main(["--key", self.fpr, "--public", str(self.public),
+                                            "--sums", str(sums), *map(str, files)]), 0)
+        self.assertEqual(sums.read_text(), "".join(
+            f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in files))
+        for f in files + [sums]:
+            self.assertTrue(f.with_name(f.name + ".asc").read_text()
+                            .startswith("-----BEGIN PGP SIGNATURE-----"))
+        self.assertEqual(sign_release.verify(files + [sums], self.public), [])
+        # (a file changed after it was signed: its signature is bad)
+        files[0].write_bytes(b"wheel, changed")
+        (bad,) = sign_release.verify(files, self.public)
+        self.assertTrue(bad.startswith("app.whl:"))
+
+    def test_another_key_does_not_check(self):
+        """The key published must be the one that signed: with another, nothing verifies,
+        and the release stops."""
+        _other_fpr, other = make_key(self.tmp / "other-home", "other")
+        self.addCleanup(kill_agent, self.tmp / "other-home")
+        (self.tmp / "app.zip").write_bytes(b"zip")
+        args = ["--key", self.fpr, "--public", str(other), "--sums", str(self.tmp / "SHA256SUMS"),
+                str(self.tmp / "app.zip")]
+        self.assertEqual(sign_release.main(args), 1)
+
+    def test_missing_files_are_said(self):
+        err = io.StringIO()
+        # lo que dice va a stderr
+        with contextlib.redirect_stderr(err):
+            status = sign_release.main(["--key", self.fpr, "--public", str(self.public),
+                                        "--sums", str(self.tmp / "S"),
+                                        str(self.tmp / "nothing.zip")])
+        self.assertEqual(status, 1)
+        self.assertIn("missing", err.getvalue())
 
 
-def test_another_key_does_not_check(tmp_path, keys):
-    """The key published must be the one that signed: with another, nothing verifies, and the release stops."""
-    fpr, _public = keys
-    _other_fpr, other = make_key(tmp_path / "other-home", "other")
-    (tmp_path / "app.zip").write_bytes(b"zip")
-    sums = tmp_path / "SHA256SUMS"
-    args = ["--key", fpr, "--public", str(other), "--sums", str(sums), str(tmp_path / "app.zip")]
-    assert sign_release.main(args) == 1
-    subprocess.run(["gpgconf", "--kill", "all"], env={"GNUPGHOME": str(tmp_path / "other-home"), "PATH": "/usr/bin:/bin"},
-                   capture_output=True)
-
-
-def test_missing_files_are_said(tmp_path, keys, capsys):
-    fpr, public = keys
-    assert sign_release.main(["--key", fpr, "--public", str(public), "--sums", str(tmp_path / "S"),
-                              str(tmp_path / "nothing.zip")]) == 1
-    assert "missing" in capsys.readouterr().err
+if __name__ == "__main__":
+    unittest.main()

@@ -13,7 +13,7 @@ packaging/build-rpm.sh), y cada firma se comprueba, con la clave pública que
 se publica, antes de publicar nada.
 
     python3 tools/release.py [--redo] [--notes TEXT | --notes-file FILE]
-                             [--no-build] [--no-appimage] [--no-deb]
+                             [--no-tests] [--no-build] [--no-appimage] [--no-deb]
                              [--no-rpm | --no-copr]
                              [--dry-run] [--yes]
 
@@ -23,6 +23,10 @@ En orden, y cada paso solo si hace falta:
    que las herramientas están instaladas (gh, gpg; salvo con --no-rpm,
    rpmbuild y copr-cli) y que la clave de firma está en el llavero de gpg
    de esta máquina;
+   salvo con --no-tests, corre las pruebas en el entorno de uv (uv sync
+   --locked, que también revisa que uv.lock siga a pyproject.toml, y uv run
+   --locked tools/test.py, que las corre a la vez); si alguna falla, no se
+   hace nada más;
 2. hace el zip y la AppImage en build/release/ (tools/bundle-zip.py
    y tools/bundle-appimage.py), salvo con --no-build (entonces usa los que
    haya en build/release/); también el .deb en build/release/
@@ -202,7 +206,7 @@ class Release:
 
     # ---- checks --------------------------------------------------------- #
     def check(self):
-        tools = ("git", "gh", "gpg")
+        tools = ("git", "gh", "gpg") + (() if self.args.no_tests else ("uv",))
         if self.args.rpm:
             tools += ("rpmbuild",) + (() if self.args.no_copr else ("copr-cli",))
         for tool in tools:
@@ -241,6 +245,14 @@ class Release:
                  "to github.com (git remote -v)")
 
     # ---- steps ---------------------------------------------------------- #
+    def tests(self):
+        """The tests, in the uv environment of uv.lock, before anything is made."""
+        if self.args.no_tests:
+            return
+        #  --locked: falla si uv.lock ya no corresponde a pyproject.toml
+        self.plan("Make the uv environment (uv.lock)", "uv", "sync", "--locked")
+        self.plan("Run the tests in it, in parallel", "uv", "run", "--locked", "tools/test.py")
+
     def build(self):
         if self.args.no_build:
             for f in self.files:
@@ -366,6 +378,7 @@ class Release:
         self.files += [PUBLIC_KEY]
         self.check()
         repo, url = self.repo()
+        self.tests()
         self.build()
         self.sign()
         #  Copr va primero: si su construcción falla, nada llega a GitHub
@@ -402,6 +415,8 @@ def main(argv=None):
     notes.add_argument("--notes", metavar="TEXT", help="the notes of a new release")
     notes.add_argument("--notes-file", metavar="FILE",
                        help="the notes of a new release, from FILE")
+    parser.add_argument("--no-tests", action="store_true",
+                        help="don't run the tests (uv run tools/test.py) first")
     parser.add_argument("--no-build", action="store_true",
                         help="use the files in build/release/ (and build/rpm/), without making "
                              "them again")
