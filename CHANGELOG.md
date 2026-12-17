@@ -12,6 +12,12 @@ release notes in `docs/NOTES.md`, which give no dates.
 
 ## Unreleased
 
+- The Zenodo deposit holds the source of the tag as a `.zip`
+  (`py-wk-VERSION-source.zip`, made by `git archive`), with its signature, a
+  signed `SHA256SUMS` and the public key; before, it was a `.tar.gz`.
+  `dist/` no longer keeps a copy of it: the ZIP of the release, kept there,
+  has the same files. `tools/zenodo.py` still takes a deposit with a
+  `.tar.gz`, as older drafts have.
 - The release script (`tools/release.py`) makes the tag with
   nicolasvaughan@proton.me, the address of the signing key, as the
   tagger's, so that GitHub shows the tag as verified; the commits keep

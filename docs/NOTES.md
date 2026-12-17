@@ -24,7 +24,7 @@ first and waits for the build, so that nothing is tagged or published if it fail
 release is also published on Zenodo, with a deposit of the tag's tree, signed, and the
 `.deb` is added to the APT repository of my programs (github.com/nivaca/apt), whose index
 is signed with the same key. The files of a release are made and signed in
-`build/release/`; `dist/` keeps only the newest RPM, zip and source tarball.
+`build/release/`; `dist/` keeps only the newest RPM and zip.
 
 ## 1.18
 

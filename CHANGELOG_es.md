@@ -12,6 +12,12 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
 ## Sin publicar
 
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`py-wk-VERSIÓN-source.zip`, hecho con `git archive`), con su firma, un
+  `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`. `dist/`
+  ya no guarda una copia: el ZIP de la versión, que se guarda allí, tiene
+  los mismos archivos. `tools/zenodo.py` sigue aceptando un depósito con
+  `.tar.gz`, como los borradores de antes.
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
   nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
   quien etiqueta, para que GitHub la muestre como verificada; los commits

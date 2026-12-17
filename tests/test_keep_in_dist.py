@@ -1,5 +1,6 @@
-"""Pruebas de tools/release.py --keep-in-dist: dist/ guarda el zip y el
-.tar.gz del código más recientes, en lugar de los viejos, junto al RPM."""
+"""Pruebas de tools/release.py --keep-in-dist: dist/ guarda el zip más
+reciente, en lugar de los viejos, junto al RPM; el código fuente del
+depósito (.tar.gz) ya no se guarda allí."""
 
 import importlib.util
 import os
@@ -20,7 +21,8 @@ def load_release():
 class KeepInDistTest(unittest.TestCase):
 
     def test_newest_replace_older(self):
-        """dist/ keeps the newest zip and source tarball; the RPM stays."""
+        """dist/ keeps the newest zip; the RPM stays, and an old source
+        tarball is deleted."""
         release = load_release()
         with tempfile.TemporaryDirectory() as tmp:
             for made, _ in release.KEPT:
@@ -35,8 +37,8 @@ class KeepInDistTest(unittest.TestCase):
                     f.write("old")
             self.assertEqual(release.keep_in_dist(tmp), 0)
             self.assertEqual(sorted(os.listdir(dist)), sorted(
-                ["py-wk-0.1-1.fc45.noarch.rpm"]
-                + [os.path.basename(made) for made, _ in release.KEPT]))
+                ["py-wk-0.1-1.fc45.noarch.rpm",
+                 f"py-wk-v.{release.VERSION}.zip"]))
 
     def test_missing_file(self):
         """Without the files to copy it fails."""
