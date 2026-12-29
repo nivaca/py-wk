@@ -12,6 +12,15 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
 ## Sin publicar
 
+- **La AppImage se hace solo con archivos fijados.**
+  `tools/bundle-appimage.py` descarga un Python fijo
+  (`python3.15.1-cp315-cp315-manylinux2014_x86_64.AppImage`), appimagetool
+  1.9.1 en lugar de su versión `continuous`, y el runtime type2 20251108,
+  que recibe appimagetool con `--runtime-file` (antes bajaba uno por su
+  cuenta, sin comprobarlo); cada uno se comprueba por su SHA-256 al
+  descargarlo y de nuevo en la caché, y un archivo que no coincide se
+  borra y detiene la construcción. Ya no existe `--python-version`.
+  Prueba: `tests/test_bundle_download.py`.
 - **Los caracteres de control de una página ya no llegan a la
   terminal.** El analizador (`pywk/dom.py`, `strip_controls`) quita los
   controles C0 (salvo el tabulador y los saltos de línea), DEL y los C1

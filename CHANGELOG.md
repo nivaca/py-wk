@@ -12,6 +12,15 @@ release notes in `docs/NOTES.md`, which give no dates.
 
 ## Unreleased
 
+- **The AppImage is built only from pinned files.**
+  `tools/bundle-appimage.py` downloads a fixed Python
+  (`python3.15.1-cp315-cp315-manylinux2014_x86_64.AppImage`), appimagetool
+  1.9.1 instead of its `continuous` build, and the type2 runtime 20251108,
+  given to appimagetool with `--runtime-file` (it downloaded one itself,
+  unchecked); each is checked by its SHA-256 when downloaded and again in
+  the cache, and a file that does not match is deleted and stops the
+  build. `--python-version` is gone. Test:
+  `tests/test_bundle_download.py`.
 - **Control characters of a page no longer reach the terminal.** The
   parser (`pywk/dom.py`, `strip_controls`) drops C0 controls (but tab and
   line breaks), DEL and the C1 range from the text and the attributes of

@@ -67,7 +67,7 @@ Y en el AppImage van dos cosas más:
 | Software | Para qué | Licencia |
 |---|---|---|
 | Las descripciones de terminales de ncurses (terminfo) | que la interfaz de terminal arranque en cualquier sistema; se hacen con `infocmp` y `tic`, del ncurses de quien lo construye | `MIT-open-group` |
-| El runtime de AppImage (type2-runtime) | arrancar el AppImage; lo pone appimagetool | `MIT` |
+| El runtime de AppImage (type2-runtime) | arrancar el AppImage; lo pone appimagetool (la versión 20251108 de <https://github.com/AppImage/type2-runtime>, comprobada por su SHA-256) | `MIT` |
 
 
 El RPM

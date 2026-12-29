@@ -23,9 +23,12 @@ las de siempre del usuario (~/.config/py-wk, ~/.cache/py-wk), como con el
 zip.
 
 Lo que necesita se descarga la primera vez y se guarda en la carpeta de caché
-del usuario (~/.cache/py-wk-build): el Python y appimagetool
-(https://github.com/AppImage/appimagetool). --python y --appimagetool los
-dan en su lugar.
+del usuario (~/.cache/py-wk-build): el Python, appimagetool
+(https://github.com/AppImage/appimagetool) y el runtime que este pone al
+principio de la AppImage (https://github.com/AppImage/type2-runtime). Son
+tres archivos fijos, cada uno con su SHA-256, que se comprueba siempre,
+también en la caché: si upstream los cambia, la AppImage no se hace.
+--python y --appimagetool dan otros en su lugar.
 """
 
 import os
@@ -40,8 +43,8 @@ check_python()          # (before the modules that need it)
 
 import argparse  # noqa: E402
 import glob  # noqa: E402
+import hashlib  # noqa: E402
 import importlib.util  # noqa: E402
-import json  # noqa: E402
 import re  # noqa: E402
 import shutil  # noqa: E402
 import stat  # noqa: E402
@@ -58,15 +61,27 @@ DIST = os.path.join(HERE, "build", "release")
 APP_ID = NAME                   # (also the window's class, gui.WM_CLASS)
 ARCH = "x86_64"
 
-#  The Python put in the AppImage (python-appimage has one release per
-#  version, with an AppImage per manylinux; the older the manylinux, the
-#  older the systems it runs on).  py-wk needs 3.15 or later.
-PYTHON = "3.15"
-PYTHON_RELEASES = "https://api.github.com/repos/niess/python-appimage/" \
-    "releases/tags/python{version}"
-MANYLINUX = ("manylinux2014", "manylinux_2_28")
-APPIMAGETOOL = "https://github.com/AppImage/appimagetool/releases/" \
-    f"download/continuous/appimagetool-{ARCH}.AppImage"
+#  The Python put in the AppImage: one file of python-appimage, for
+#  manylinux2014 (the older the manylinux, the older the systems it runs
+#  on), with its SHA-256.  Its release, python3.15, is made again with each
+#  new Python, and the file may change or go: the sum stops the build then.
+#  To move to another, change the name and the sum together.
+PYTHON_APPIMAGE = f"python3.15.1-cp315-cp315-manylinux2014_{ARCH}.AppImage"
+PYTHON_SHA256 = "b994dc553831118c42f6c9d5a95ed7894259520c710fbac951c8f2065dde0e96"
+PYTHON_URL = "https://github.com/niess/python-appimage/releases/download/" \
+    f"python3.15/{PYTHON_APPIMAGE}"
+#  appimagetool: una versión numerada (no "continuous", que cambia), con su
+#  SHA-256
+APPIMAGETOOL_VERSION = "1.9.1"
+APPIMAGETOOL_SHA256 = "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0"
+APPIMAGETOOL = "https://github.com/AppImage/appimagetool/releases/download/" \
+    f"{APPIMAGETOOL_VERSION}/appimagetool-{ARCH}.AppImage"
+#  El runtime de la AppImage: appimagetool bajaría el de "continuous" sin
+#  comprobarlo; este va fechado y con su suma
+RUNTIME_VERSION = "20251108"
+RUNTIME_SHA256 = "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d"
+RUNTIME = "https://github.com/AppImage/type2-runtime/releases/download/" \
+    f"{RUNTIME_VERSION}/runtime-{ARCH}"
 
 #  The icons, as the user made them: the hicolor theme, and the one for the
 #  AppImage itself (appimagetool wants a PNG for .DirIcon, as file managers do)
@@ -198,39 +213,73 @@ def cache_dir() -> str:
     return path
 
 
-def download(url: str, path: str) -> str:
-    """Downloads URL into PATH (unless it is there already); returns PATH."""
+def sha256(path: str) -> str:
+    """The SHA-256 of the file PATH, in hex."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def download(url: str, path: str, expected: str, update: str) -> str:
+    """URL in PATH, checked by its SHA-256 (EXPECTED) each time, also when it
+    is in the cache already; UPDATE says how to change the pin.  Returns
+    PATH."""
+    # Lo guardado en la caché se comprueba también: si no es lo esperado,
+    # se borra y se baja de nuevo
+    if os.path.isfile(path) and sha256(path) != expected:
+        print(f"{os.path.basename(path)} in the cache is not the file expected: "
+              "downloading it again.", file=sys.stderr)
+        os.remove(path)
     if not os.path.isfile(path):
         print(f"Downloading {url} ...", file=sys.stderr)
         tmp = path + ".tmp"
-        with urllib.request.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
-            shutil.copyfileobj(r, f)
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f)
+        except OSError as e:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+            raise OSError(f"{url}: {getattr(e, 'reason', e)}; if the file is no longer "
+                          f"there, {update}") from None
+        found = sha256(tmp)
+        if found != expected:
+            os.remove(tmp)
+            raise OSError(f"{os.path.basename(path)}: its SHA-256 is {found}, not "
+                          f"{expected}: it was deleted. If it was made again upstream, "
+                          f"{update}")
         os.replace(tmp, path)
     os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR)
     return path
 
 
-def python_url(version: str) -> str:
-    """The URL of the Python AppImage of VERSION (3.15 ...), for the oldest
-    manylinux there is one for."""
-    url = PYTHON_RELEASES.format(version=version)
-    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(request, timeout=60) as r:
-        assets = json.load(r)["assets"]
-    tag = "cp" + version.replace(".", "")
-    for manylinux in MANYLINUX:
-        #  (not those of the Python without the GIL, cp313t)
-        end = f"-{tag}-{tag}-{manylinux}_{ARCH}.AppImage"
-        found = [a["browser_download_url"] for a in assets if a["name"].endswith(end)]
-        if found:
-            return found[0]
-    raise OSError(f"there is no Python {version} AppImage at {url}")
+def python_appimage() -> str:
+    """The Python AppImage pinned in PYTHON_APPIMAGE (downloaded once, checked
+    every time)."""
+    return download(PYTHON_URL, os.path.join(cache_dir(), PYTHON_APPIMAGE), PYTHON_SHA256,
+                    "choose a file of https://github.com/niess/python-appimage/releases, "
+                    "check it, and put its name and SHA-256 in PYTHON_APPIMAGE and "
+                    "PYTHON_SHA256 (tools/bundle-appimage.py)")
 
 
-def python_appimage(version: str) -> str:
-    """The Python AppImage of VERSION, downloaded if need be."""
-    url = python_url(version)
-    return download(url, os.path.join(cache_dir(), url.rsplit("/", 1)[1]))
+def appimagetool_appimage() -> str:
+    """appimagetool, the version pinned in APPIMAGETOOL_VERSION."""
+    return download(APPIMAGETOOL, os.path.join(
+        cache_dir(), f"appimagetool-{APPIMAGETOOL_VERSION}-{ARCH}.AppImage"),
+        APPIMAGETOOL_SHA256,
+        "choose a release of https://github.com/AppImage/appimagetool/releases, check "
+        "it, and put its number and SHA-256 in APPIMAGETOOL_VERSION and "
+        "APPIMAGETOOL_SHA256 (tools/bundle-appimage.py)")
+
+
+def runtime() -> str:
+    """The AppImage runtime, the release pinned in RUNTIME_VERSION."""
+    return download(RUNTIME, os.path.join(cache_dir(), f"runtime-{RUNTIME_VERSION}-{ARCH}"),
+                    RUNTIME_SHA256,
+                    "choose a release of https://github.com/AppImage/type2-runtime/releases, "
+                    "check it, and put its tag and SHA-256 in RUNTIME_VERSION and "
+                    "RUNTIME_SHA256 (tools/bundle-appimage.py)")
 
 
 def extract(appimage: str, folder: str) -> str:
@@ -336,14 +385,13 @@ def open_to_all(appdir: str):
                 fix(path, 0o755 if runs else 0o644)
 
 
-def bundle(output: str, python: str | None = None, appimagetool: str | None = None,
-           version: str = PYTHON) -> str:
+def bundle(output: str, python: str | None = None, appimagetool: str | None = None) -> str:
     """Writes the AppImage into OUTPUT; returns its path."""
     if not os.path.isfile(ICON):
         raise OSError(f"there is no icon {ICON}")
-    python = python or python_appimage(version)
-    appimagetool = appimagetool or download(
-        APPIMAGETOOL, os.path.join(cache_dir(), os.path.basename(APPIMAGETOOL)))
+    python = python or python_appimage()
+    appimagetool = appimagetool or appimagetool_appimage()
+    start = runtime()
     path = os.path.join(output, name())
     with tempfile.TemporaryDirectory() as tmp:
         appdir = extract(python, tmp)
@@ -351,8 +399,11 @@ def bundle(output: str, python: str | None = None, appimagetool: str | None = No
         open_to_all(appdir)
         #  (without FUSE, as in a container, the tool runs extracted)
         env = dict(os.environ, ARCH=ARCH, APPIMAGE_EXTRACT_AND_RUN="1")
+        # (el runtime fijado: sin él, appimagetool lo baja de la red sin
+        # comprobar nada)
         subprocess.run([os.path.abspath(appimagetool), "--no-appstream",
-                        appdir, path + ".tmp"], check=True, env=env)
+                        "--runtime-file", start, appdir, path + ".tmp"],
+                       check=True, env=env)
     os.replace(path + ".tmp", path)
     return path
 
@@ -366,12 +417,11 @@ def main(argv=None):
                         help="the folder to write it in (default: build/release, in the "
                              "program's folder)")
     parser.add_argument("--python", metavar="APPIMAGE",
-                        help="the Python AppImage to use (default: one of "
-                             "python-appimage, downloaded)")
-    parser.add_argument("--python-version", metavar="VERSION", default=PYTHON,
-                        help=f"the version of Python to download (default: {PYTHON})")
+                        help=f"the Python AppImage to use (default: {PYTHON_APPIMAGE}, "
+                             "downloaded and checked by its SHA-256)")
     parser.add_argument("--appimagetool", metavar="APPIMAGE",
-                        help="the appimagetool to use (default: downloaded)")
+                        help=f"the appimagetool to use (default: version "
+                             f"{APPIMAGETOOL_VERSION}, downloaded and checked)")
     args = parser.parse_args(argv)
     if not sys.platform.startswith("linux"):
         sys.exit("bundle-appimage.py: AppImages are made on Linux")
@@ -381,7 +431,7 @@ def main(argv=None):
     elif not os.path.isdir(args.output):
         sys.exit(f"bundle-appimage.py: there is no folder {args.output}")
     try:
-        path = bundle(args.output, args.python, args.appimagetool, args.python_version)
+        path = bundle(args.output, args.python, args.appimagetool)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as e:
         sys.exit(f"bundle-appimage.py: {e}")
     print(f"Wrote {path} ({os.path.getsize(path) / 1e6:.1f} MB).")

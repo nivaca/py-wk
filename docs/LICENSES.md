@@ -65,7 +65,7 @@ And two more things go into the AppImage:
 | Software | Used for | Licence |
 |---|---|---|
 | The terminal descriptions of ncurses (terminfo) | so that the terminal interface starts on any system; made with `infocmp` and `tic` from the builder's ncurses | `MIT-open-group` |
-| The AppImage runtime (type2-runtime) | starting the AppImage; appimagetool puts it in | `MIT` |
+| The AppImage runtime (type2-runtime) | starting the AppImage; appimagetool puts it in (release 20251108 of <https://github.com/AppImage/type2-runtime>, checked by its SHA-256) | `MIT` |
 
 
 The RPM
