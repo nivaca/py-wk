@@ -138,7 +138,7 @@ def is_accent_variant(title: str, word: str) -> bool:
 
 
 def see_also_variants(root: Node, word: str) -> list[str]:
-    """Las páginas que la línea «See also» de una página nombra y que solo
+    """Las páginas que la línea “See also” de una página nombra y que solo
     difieren de WORD en los acentos, en su orden."""
     out: list[str] = []
     for box in root.iter():

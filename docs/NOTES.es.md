@@ -5,7 +5,7 @@
 **Palabras sin tildes.** Una palabra buscada sin tildes trae también las entradas de la
 misma palabra con ellas: `apostrofo` muestra, después de sus propias lenguas, el español
 *apóstrofo* y el italiano *apostrofò*, cada uno con su grafía junto al nombre de la lengua.
-Son las palabras de la línea «See also» de la página que solo difieren en acentos u otros
+Son las palabras de la línea “See also” de la página que solo difieren en acentos u otros
 diacríticos, en los dos sentidos; una palabra sin página propia (`murcielago`) se encuentra
 con el buscador del Wiktionary, que no distingue acentos. El filtro de lenguas se aplica a
 ellas como a las demás, y el ajuste `general.accent_variants` lo desactiva. En `--json`,
@@ -135,8 +135,8 @@ panel tiene además el ancho que le corresponde.
 
 **La interfaz de terminal arranca en el AppImage.** El Python del AppImage no podía leer
 cómo se describen la mayoría de las terminales (las de 256 colores, como en Fedora y en
-Debian 12 y posteriores), y `py-wtk-tui` se detenía en seguida con «setupterm: could not
-find terminal». Ahora el AppImage lleva esas descripciones en una forma que puede leer.
+Debian 12 y posteriores), y `py-wtk-tui` se detenía en seguida con “setupterm: could not
+find terminal”. Ahora el AppImage lleva esas descripciones en una forma que puede leer.
 
 ## 1.8
 
@@ -196,9 +196,9 @@ ambiguo (por ejemplo `--set links=false`, que es `cli.links` y `gui.links`) se i
 claridad.
 
 **Los mismos mensajes en los tres programas.** El tamaño de la caché en disco se muestra
-igual en todas partes («2 pages, 192.7 KB»; la interfaz de terminal decía «1 pages»), y lo
-mismo el mensaje de una lengua que la página no tiene. En la ventana, «Open in browser» y
-«Clear disk cache» dicen ahora en la línea de estado lo que han hecho. En la línea de
+igual en todas partes (“2 pages, 192.7 KB”; la interfaz de terminal decía “1 pages”), y lo
+mismo el mensaje de una lengua que la página no tiene. En la ventana, “Open in browser” y
+“Clear disk cache” dicen ahora en la línea de estado lo que han hecho. En la línea de
 comandos, un error de red al buscar (`-s`) da un mensaje claro.
 
 **Instalador.** `py-wtk-install.py --only-gui` añade solo la ventana (`py-wtk (GUI)`) al menú
@@ -227,7 +227,7 @@ Las capturas de pantalla del README están actualizadas.
 
 **Enlaces en los que se puede hacer clic.** Los enlaces de las entradas funcionan ahora en
 los tres programas. Un enlace a otra entrada la abre en el programa, en la lengua del enlace
-(`rosa#Latin` abre «rosa» en el latín); los demás enlaces (Wikipedia, los apéndices del
+(`rosa#Latin` abre “rosa” en el latín); los demás enlaces (Wikipedia, los apéndices del
 Wiktionary, otros diccionarios…) se abren en el navegador. Los enlaces a páginas que aún no
 existen, las notas al pie y los enlaces de edición no son activos.
 

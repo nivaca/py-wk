@@ -46,7 +46,7 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
 - Una palabra buscada sin tildes trae también las entradas de la misma
   palabra con ellas: `apostrofo` muestra, después de sus propias lenguas,
   el español `apóstrofo` y el italiano `apostrofò`, cada uno bajo su lengua
-  con la palabra al lado. Son las palabras de la línea «See also» de la
+  con la palabra al lado. Son las palabras de la línea “See also” de la
   página que solo difieren en acentos u otros diacríticos (en los dos
   sentidos); una palabra sin página propia (`murcielago`) se busca con el
   buscador de Wiktionary, que no tiene en cuenta los acentos. El nuevo

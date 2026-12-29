@@ -293,7 +293,7 @@ py-wk-gui rosa --dark --size 13       # oscuro y más grande solo esta vez (tamb
   (Wikipedia, los apéndices del Wiktionary, otros diccionarios…), en el navegador. La
   barra de estado dice adónde lleva cada enlace.
 - **Doble clic en cualquier palabra de la entrada para buscarla.** El botón derecho abre un
-  menú con «Look up», «Copy» y «Select all».
+  menú con “Look up”, “Copy” y “Select all”.
 - Un menú *Edit* con Cut, Copy y Paste (cortar, copiar y pegar: `Ctrl+X`, `Ctrl+C`,
   `Ctrl+V`): actúan sobre el cuadro de búsqueda, el de las lenguas y el de buscar en la
   página, y Copy también sobre el texto seleccionado en la entrada. Lo que no se puede
@@ -308,7 +308,7 @@ py-wk-gui rosa --dark --size 13       # oscuro y más grande solo esta vez (tamb
   sol ☀ la vuelve clara (también *View → Dark mode*). La elección se recuerda.
 - Texto más grande o más pequeño con `Ctrl++` y `Ctrl+-` (todo el texto de la ventana, no
   solo la entrada), y `Ctrl+0` para el tamaño habitual.
-- Ventana de ajustes (`Ctrl+,`, el botón «⚙ Settings» o *File → Settings…*).
+- Ventana de ajustes (`Ctrl+,`, el botón “⚙ Settings” o *File → Settings…*).
 - Las páginas se cargan en segundo plano, así que la ventana no se congela.
 
 La interfaz del programa está en inglés. El texto usa una fuente monoespaciada para que las
@@ -394,7 +394,7 @@ Formas de cambiarlos:
 - **Interfaz de terminal:** pulsa `S`. Enter cambia el ajuste seleccionado (los de sí/no y
   los de opciones cambian directamente; los demás piden el valor), `d` restablece el valor
   por defecto y `Esc` cierra. Los cambios se guardan al momento.
-- **Ventana:** *File → Settings…* (`Ctrl+,`, o el botón «⚙ Settings»). Las pestañas son
+- **Ventana:** *File → Settings…* (`Ctrl+,`, o el botón “⚙ Settings”). Las pestañas son
   Appearance (modo oscuro y fuentes, con la lista de fuentes de ancho fijo instaladas y una
   vista previa), Window, General (con un botón para vaciar la caché en disco), Terminal UI
   y Command line.
@@ -491,7 +491,7 @@ La versión está en `pywk/__init__.py` y en `pyproject.toml` (luego `uv lock`, 
 ## Notas
 
 - El Wiktionary limita el número de peticiones. Si haces muchas en poco tiempo puedes
-  recibir un error «Too Many Requests»; el programa espera y lo vuelve a intentar varias
+  recibir un error “Too Many Requests”; el programa espera y lo vuelve a intentar varias
   veces de forma automática, pero si el error continúa, espera un minuto. La caché en
   disco ayuda a evitarlo.
 - El contenido de las entradas procede del Wiktionary y de sus autores, bajo la licencia
