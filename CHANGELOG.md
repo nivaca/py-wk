@@ -12,6 +12,14 @@ release notes in `docs/NOTES.md`, which give no dates.
 
 ## Unreleased
 
+- **Control characters of a page no longer reach the terminal.** The
+  parser (`pywk/dom.py`, `strip_controls`) drops C0 controls (but tab and
+  line breaks), DEL and the C1 range from the text and the attributes of
+  a page, and from the titles the search gives: an ESC or U+009B in a page
+  could move or retitle the terminal in `py-wk WORD`, and an OSC 8
+  sequence in its text showed as a link in the window and the TUI.
+  `link_url` refuses C1 characters in a URL as well. Test:
+  `tests/test_controls.py`.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`py-wk-VERSION-source.zip`, made by `git archive`), with its signature, a
   signed `SHA256SUMS` and the public key; before, it was a `.tar.gz`.

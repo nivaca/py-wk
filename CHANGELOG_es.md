@@ -12,6 +12,15 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
 ## Sin publicar
 
+- **Los caracteres de control de una página ya no llegan a la
+  terminal.** El analizador (`pywk/dom.py`, `strip_controls`) quita los
+  controles C0 (salvo el tabulador y los saltos de línea), DEL y los C1
+  del texto y de los atributos de la página, y de los títulos que da la
+  búsqueda: un ESC o un U+009B en una página podía mover la terminal o
+  cambiarle el título con `py-wk PALABRA`, y una secuencia OSC 8 en su
+  texto aparecía como enlace en la ventana y en la TUI. `link_url`
+  tampoco acepta ya caracteres C1 en una URL. Prueba:
+  `tests/test_controls.py`.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`py-wk-VERSIÓN-source.zip`, hecho con `git archive`), con su firma, un
   `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`. `dist/`

@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import __version__
-from .dom import ENTRY_TAG, VARIANT_TAG, Node, parse_html
+from .dom import ENTRY_TAG, VARIANT_TAG, Node, parse_html, strip_controls
 
 BASE = "https://en.wiktionary.org"
 WIKI = BASE + "/wiki/"
@@ -87,8 +87,10 @@ def link_url(href: str, classes=frozenset()) -> str | None:
         return url
     if href.startswith("//"):
         href = "https:" + href
+    # (no spaces nor control characters, C1 included: the URL goes into
+    # an OSC 8 sequence of the terminal)
     if href.startswith(("https://", "http://")) and \
-            not any(c <= " " or c == "\x7f" for c in href):
+            not any(c <= " " or "\x7f" <= c <= "\x9f" for c in href):
         return href
     return None
 
@@ -120,7 +122,8 @@ def search(query: str, limit: int = 10) -> list[str]:
         "namespace": 0, "format": "json",
     })
     data = json.loads(_get(f"{SEARCH_URL}?{params}", "application/json"))
-    return data[1] if len(data) > 1 else []
+    # los títulos se muestran en la terminal: sin caracteres de control
+    return [strip_controls(str(t)) for t in data[1]] if len(data) > 1 else []
 
 
 def strip_accents(s: str) -> str:
@@ -161,7 +164,8 @@ def search_accent_variants(word: str, limit: int = 10) -> list[str]:
     })
     data = json.loads(_get(f"{SEARCH_URL}?{params}", "application/json"))
     hits = data.get("query", {}).get("search", [])
-    return [h["title"] for h in hits if is_accent_variant(h.get("title", ""), word)][:limit]
+    titles = (strip_controls(str(h.get("title", ""))) for h in hits)
+    return [t for t in titles if is_accent_variant(t, word)][:limit]
 
 
 def suggestions(word: str, limit: int = 8) -> list[str]:
