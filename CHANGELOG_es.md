@@ -10,7 +10,7 @@ Cada entrada conserva el nombre que tenía su versión.
 La historia de git empieza con la 1.4: las versiones 1.0 a 1.3 se toman de
 las notas de versión de `docs/NOTES.md`, que no dan fechas.
 
-## Sin publicar
+## 1.21 — 2026-12-29
 
 - **La AppImage se hace solo con archivos fijados.**
   `tools/bundle-appimage.py` descarga un Python fijo
@@ -36,10 +36,9 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
   ya no guarda una copia: el ZIP de la versión, que se guarda allí, tiene
   los mismos archivos. `tools/zenodo.py` sigue aceptando un depósito con
   `.tar.gz`, como los borradores de antes.
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nicolasvaughan@proton.me, la dirección de la clave de firma, como la de
-  quien etiqueta, para que GitHub la muestre como verificada; los commits
-  conservan la suya.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección principal de la clave de firma como la de quien etiqueta, para
+  que GitHub la muestre como verificada; los commits conservan la suya.
 
 ## 1.20 — 2026-12-08
 

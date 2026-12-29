@@ -10,7 +10,7 @@ The entries keep the names each version had.
 The git history begins with 1.4: versions 1.0 to 1.3 are taken from the
 release notes in `docs/NOTES.md`, which give no dates.
 
-## Unreleased
+## 1.21 — 2026-12-29
 
 - **The AppImage is built only from pinned files.**
   `tools/bundle-appimage.py` downloads a fixed Python
@@ -35,10 +35,9 @@ release notes in `docs/NOTES.md`, which give no dates.
   `dist/` no longer keeps a copy of it: the ZIP of the release, kept there,
   has the same files. `tools/zenodo.py` still takes a deposit with a
   `.tar.gz`, as older drafts have.
-- The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me, the address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+- The release script (`tools/release.py`) makes the tag with the primary
+  address of the signing key as the tagger's, so that GitHub shows the tag
+  as verified; the commits keep their own address.
 
 ## 1.20 — 2026-12-08
 

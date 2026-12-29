@@ -1,5 +1,24 @@
 # Release notes
 
+## 1.21
+
+**Safer pages in the terminal.** The control characters a page could bring (an ESC, or
+the C1 characters such as U+009B) are dropped when the page is read, from its text, its
+attributes and the titles of the search: before, they went straight to the terminal with
+`py-wk WORD`, where they could move the cursor, clear the screen or change the title of
+the window, and a hyperlink written in the text of a page appeared as a link in the window
+and in the terminal interface. A link whose address has such a character is no longer
+made.
+
+**An AppImage from checked files.** The AppImage is made from a fixed Python (3.15.1, as
+before), appimagetool 1.9.1 and the AppImage runtime of 2025-11-08, each checked by its
+SHA-256 when it is downloaded and every time it is taken from the cache; before, the
+newest Python and the `continuous` appimagetool were taken as they came, and appimagetool
+downloaded the runtime by itself. A file changed upstream now stops the build.
+
+The Zenodo deposit holds the source of the tag as a `.zip`, and the tag is made with the
+address of the signing key, so that GitHub shows it as verified.
+
 ## 1.20
 
 **Words without their accents.** A word looked up without its accents also brings the

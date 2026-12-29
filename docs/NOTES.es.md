@@ -1,5 +1,25 @@
 # Notas de las versiones
 
+## 1.21
+
+**Páginas más seguras en la terminal.** Los caracteres de control que pudiera traer una
+página (un ESC, o los caracteres C1 como U+009B) se quitan al leerla, de su texto, de sus
+atributos y de los títulos de la búsqueda: antes llegaban tal cual a la terminal con
+`py-wk PALABRA`, donde podían mover el cursor, borrar la pantalla o cambiar el título de la
+ventana, y un hipervínculo escrito en el texto de una página aparecía como enlace en la
+ventana y en la interfaz de terminal. Un enlace cuya dirección tenga uno de esos caracteres
+ya no se hace.
+
+**Una AppImage hecha con archivos comprobados.** La AppImage se hace con un Python fijo
+(3.15.1, como antes), appimagetool 1.9.1 y el runtime de AppImage del 8 de noviembre de
+2025, cada uno comprobado por su SHA-256 al descargarlo y cada vez que se toma de la
+caché; antes se tomaban el Python más reciente y el appimagetool `continuous` tal como
+venían, y appimagetool descargaba el runtime por su cuenta. Un archivo cambiado upstream
+detiene ahora la construcción.
+
+El depósito de Zenodo lleva el código de la etiqueta en un `.zip`, y la etiqueta se hace
+con la dirección de la clave de firma, para que GitHub la muestre como verificada.
+
 ## 1.20
 
 **Palabras sin tildes.** Una palabra buscada sin tildes trae también las entradas de la

@@ -5,7 +5,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-wk
-Version:        1.20
+Version:        1.21
 Release:        1%{?dist}
 Summary:        Look up words in the English Wiktionary
 
@@ -102,6 +102,10 @@ PYTHONPATH=%{buildroot}%{_datadir}/%{name} %{python3} -c \
 %{_datadir}/icons/hicolor/*/apps/py-wk.*
 
 %changelog
+* Tue Dec 29 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.21-1
+- Control characters of a page dropped when it is read; the AppImage built from
+  pinned files checked by their SHA-256
+
 * Tue Dec 08 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.20-1
 - A word also brings the same word with other accents (apostrofo: apóstrofo);
   the folder is a uv project, and the tests run in parallel
