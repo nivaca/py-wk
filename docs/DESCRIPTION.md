@@ -9,7 +9,7 @@ or an expression in any language, and it shows the whole Wiktionary
 entry, cleanly formatted, in the terminal or in a desktop window.
 Nicolas Vaughan made it in 2026.  It was called *py-wkt* at first and
 *py-wtk* up to 1.15; the current version is 1.20.  Here I explain how it
-was made, in eleven stages.
+was made, in twelve stages.
 
 It is meant for people who look up words often: students and teachers
 of languages (Latin, Greek, Spanish, English ...), translators,
@@ -301,6 +301,40 @@ packages and needs nothing outside the standard library.  The tests now
 run at once, each file in a process of its own (`tools/test.py`), and
 the release script runs them first in the environment of `uv.lock`.
 
+12. A security audit
+--------------------
+
+At the end of 2026 I audited the whole program, as I had done with my
+other projects, together with its runner for KRunner: where data comes
+in that I do not control, and what it can reach.  For py-wk that is
+mostly the pages of Wiktionary, which anyone may edit.  The program
+printed the text of a page as it came, so a control character in it went
+straight to the terminal: an ESC, or the single character U+009B that
+some terminals read the same way, could move the cursor, clear the
+screen or change the title of the window, and in the window and the TUI
+a hyperlink sequence written in the text was taken for a real link.  I
+did not try whether Wiktionary lets such characters into a page; it was
+enough that nothing stopped them here.  Since then the parser drops the
+control characters (all but the tab and the line breaks) from the text
+and the attributes of every page, and from the titles the search gives,
+and a URL with one of them is not made a link.  The pages I had in the
+cache came out the same, byte for byte, before and after.
+
+The other finding was in how the AppImage is made.  It took the newest
+Python of python-appimage and the `continuous` build of appimagetool,
+which also downloaded the AppImage runtime by itself, and none of them
+was checked: whoever could change those files upstream could have put
+their code into a release that I then sign.  Now the three are fixed
+files, each with its SHA-256, checked when downloaded and every time
+they are taken from the cache, as py-pdftools already did; the Python
+is the same 3.15.1 the last releases had, whose sum agrees with the one
+GitHub gives for it.
+
+The rest held: the connection is always HTTPS to Wiktionary, the disk
+cache names its files by a hash of the title, the pager and the editor
+are the user's own settings, and the release tools check every signature
+with only the published key.
+
 Testing
 -------
 
@@ -314,21 +348,24 @@ reads and installs it (forcing the Python dependency), the links in
 `/usr/bin` lead to the launchers, the modules are compiled, the launcher
 gives its message about the old Python, and the package is removed
 without leaving anything; lintian finds only minor warnings (no manual
-pages, for instance).  There are 28 automated tests, all with
+pages, for instance).  There are 38 automated tests, all with
 unittest, run in parallel by `tools/test.py` (in the uv environment:
 `uv run tools/test.py`).  Three check that `pyproject.toml` and `uv.lock`
 have the version and the Python of the program.  Three are for the signing of a
 release: every file and `SHA256SUMS` are signed and verify with only the
 published key, a file changed after it was signed does not, nor does a
 signature checked with another key, and a missing file is reported.
-Twenty check `tools/zenodo.py` against a fake Zenodo that runs in the
+Four check that no control character of a page reaches the terminal or
+makes a link, and four that the AppImage build takes only files whose
+SHA-256 it expects (a changed file in the cache is downloaded again, a
+wrong one stops the build).  Twenty-two check `tools/zenodo.py` against a fake Zenodo that runs in the
 test: the deposit, its signatures, the metadata, and the upload as a new
 version.  Two check that `dist/` keeps only the newest zip and source
 tarball.  They use a key made in the test, never the author's.  The
 lookup of accent variants was checked by hand against Wiktionary, in the
 three programs: *apostrofo* (with a page and a "See also" line),
 *murcielago* (without a page) and *apóstrofo* (the other direction), with
-the setting on and off.  The repository has 97 files, about 13,900 lines
+the setting on and off.  The repository has 99 files, about 14,400 lines
 of text; the package `pywk/` has about 5,700 lines of Python.
 
 For installation and full usage instructions, see the
