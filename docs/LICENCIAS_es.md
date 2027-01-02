@@ -1,13 +1,12 @@
 Software libre en py-wk
 ========================
 
-py-wk es software libre, bajo la Licencia Pública General de GNU, versión
-3 o posterior (el archivo `LICENSE`). Su código solo usa la biblioteca
+py-wk es software libre, bajo la Licencia Pública General de GNU, versión 3
+o posterior (el archivo `LICENSE`). Su código solo usa la biblioteca
 estándar de Python, así que el software que lo acompaña depende de cómo se
 instale: el zip, el RPM y el `.deb` no traen más que el programa, y el
-AppImage trae
-un Python completo. Esta lista da cada pieza de software, para qué se usa
-y su licencia (con su identificador SPDX).
+AppImage trae un Python completo. Esta lista da cada pieza de software, para
+qué se usa y su licencia (con su identificador SPDX).
 
 El texto de las entradas no es software: procede del Wiktionary en inglés
 y de sus autores, bajo la licencia CC BY-SA 4.0
@@ -18,25 +17,25 @@ muestra.
 Lo que usa el programa
 ----------------------
 
-Lo necesita cualquier forma de py-wk. Con el zip es el del usuario; con
-el RPM, el de Fedora; con el `.deb`, el de Debian o Ubuntu; con el AppImage,
-el que va dentro.
+Lo necesita cualquier forma de py-wk. Con el zip es el del usuario; con el
+RPM, el de Fedora; con el `.deb`, el de Debian o Ubuntu; con la AppImage, el
+que va dentro.
 
 | Software | Para qué | Licencia |
 |---|---|---|
 | Python 3.15, con su biblioteca estándar | todo el programa | Python Software Foundation License (`Python-2.0.1`) |
-| Tcl/Tk (Tk 8.6 en el AppImage, Tk 9 en Fedora) | la ventana, mediante `tkinter` | licencia de Tcl/Tk (`TCL`) |
+| Tcl/Tk (Tk 8.6 en la AppImage, Tk 9 en Fedora) | la ventana, mediante `tkinter` | licencia de Tcl/Tk (`TCL`) |
 | ncurses | la interfaz de terminal, mediante `curses` | licencia X11 (`MIT-open-group`) |
 
 
-El AppImage
+La AppImage
 -----------
 
-El AppImage lleva su propio Python: una compilación reubicable de Python
+La AppImage lleva su propio Python: una compilación reubicable de Python
 3.15 hecha por el proyecto python-appimage
 (<https://github.com/niess/python-appimage>, cuyos guiones de compilación
 están bajo `GPL-3.0`). Además de Python, esa compilación trae estas
-bibliotecas, que van en el AppImage tal como vienen:
+bibliotecas, que van en la AppImage tal como vienen:
 
 | Biblioteca | Versión | La usa | Licencia |
 |---|---|---|---|
@@ -58,16 +57,16 @@ usa certifi:
 
 | Paquete | Para qué | Licencia |
 |---|---|---|
-| certifi | los certificados para HTTPS (el AppImage apunta `SSL_CERT_FILE` a ellos) | `MPL-2.0` |
+| certifi | los certificados para HTTPS (la AppImage apunta `SSL_CERT_FILE` a ellos) | `MPL-2.0` |
 | pip, build, pyproject_hooks | nada (vienen con el Python) | `MIT` |
 | packaging | nada (viene con el Python) | `Apache-2.0 OR BSD-2-Clause` |
 
-Y en el AppImage van dos cosas más:
+Y en la AppImage van dos cosas más:
 
 | Software | Para qué | Licencia |
 |---|---|---|
 | Las descripciones de terminales de ncurses (terminfo) | que la interfaz de terminal arranque en cualquier sistema; se hacen con `infocmp` y `tic`, del ncurses de quien lo construye | `MIT-open-group` |
-| El runtime de AppImage (type2-runtime) | arrancar el AppImage; lo pone appimagetool (la versión 20251108 de <https://github.com/AppImage/type2-runtime>, comprobada por su SHA-256) | `MIT` |
+| El runtime de AppImage (type2-runtime) | arrancar la AppImage; lo pone appimagetool (la versión 20251108 de <https://github.com/AppImage/type2-runtime>, comprobada por su SHA-256) | `MIT` |
 
 
 El RPM
@@ -103,7 +102,7 @@ distribuye.
 | Herramienta | Para qué | Licencia |
 |---|---|---|
 | Git | la historia del código | `GPL-2.0-only` |
-| appimagetool | hacer el AppImage | `MIT` |
+| appimagetool | hacer la AppImage | `MIT` |
 | RPM (`rpmbuild`, `rpmsign`), rpmdevtools | construir y firmar el RPM | `GPL-2.0-or-later` |
 | desktop-file-utils | revisar las entradas de menú del RPM | `GPL-2.0-or-later` |
 | GnuPG | firmar el RPM y el `.deb` | `GPL-3.0-or-later` (con partes bajo otras licencias) |

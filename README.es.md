@@ -2,8 +2,9 @@
 
 *[Read in English](README.md)*
 
-py-wk es un pequeño programa para consultar el [Wiktionary en inglés](https://en.wiktionary.org)
-sin abrir el navegador. Viene en tres versiones, que comparten el mismo código por dentro:
+py-wk es un pequeño programa para consultar el [Wiktionary en
+inglés](https://en.wiktionary.org) sin abrir el navegador. Viene en tres versiones, que
+comparten el mismo código por dentro:
 
 | Programa     | Qué es                                                       |
 |--------------|--------------------------------------------------------------|
@@ -14,7 +15,7 @@ sin abrir el navegador. Viene en tres versiones, que comparten el mismo código 
 Muestra la entrada completa, no solo las definiciones: etimología, pronunciación,
 definiciones con ejemplos y citas, notas de uso, tablas de flexión (declinaciones,
 conjugaciones), sinónimos, términos derivados y relacionados, descendientes, traducciones,
-referencias y lecturas adicionales. Por defecto muestra **todas las lenguas** de la página,
+referencias y lecturas adicionales. Por omisión muestra **todas las lenguas** de la página,
 pero se pueden elegir solo las que interesan; por ejemplo, solo latín, o latín y español.
 
 py-wk se llamaba **py-wtk** hasta la versión 1.15, y **py-wkt** antes de la 1.4. El nombre
@@ -62,8 +63,8 @@ sin mostrarlo, con ajustes propios, y las guarda en `docs/img/` (véase
 
 ## Instalación
 
-**Lo más fácil, en Linux:** descarga el AppImage de la última versión
-(`py-wk-v.VERSIÓN-x86_64.AppImage`), hazlo ejecutable y ejecútalo. Lleva su propio Python,
+**Lo más fácil, en Linux:** descargue la AppImage de la última versión
+(`py-wk-v.VERSIÓN-x86_64.AppImage`), hágala ejecutable y ejecútela. Lleva su propio Python,
 así que no hace falta instalar nada:
 
 ```sh
@@ -72,10 +73,10 @@ chmod +x py-wk-v.*-x86_64.AppImage
 ./py-wk-v.*-x86_64.AppImage cli rosa   # la línea de comandos (también: tui; help los lista)
 ```
 
-Un enlace al AppImage llamado `py-wk`, `py-wk-tui` o `py-wk-gui` abre ese programa.
+Un enlace a la AppImage llamado `py-wk`, `py-wk-tui` o `py-wk-gui` abre ese programa.
 
-**En Fedora:** instala el paquete RPM, que usa el Python y el Tk del sistema y añade los tres
-programas al `PATH` y al menú de aplicaciones, con su icono. Lo más fácil es desde
+**En Fedora:** instala el paquete RPM, que usa el Python y el Tk del sistema y añade los
+tres programas al `PATH` y al menú de aplicaciones, con su icono. Lo más fácil es desde
 [Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wk/), así `dnf upgrade` trae cada
 versión nueva:
 
@@ -84,7 +85,7 @@ sudo dnf copr enable nivaca/py-wk
 sudo dnf install py-wk
 ```
 
-Si tenías py-wtk instalado desde Copr, cambia de repositorio; el paquete py-wk reemplaza al
+Si py-wtk estaba instalado desde Copr, cambie de repositorio; el paquete py-wk reemplaza al
 paquete py-wtk:
 
 ```sh
@@ -97,7 +98,7 @@ Las versiones publicadas traen también el RPM (`py-wk-VERSIÓN-1.fcNN.noarch.rp
 con su clave pública (`RPM-GPG-KEY-py-wk`, que se importa una vez):
 `sudo rpm --import RPM-GPG-KEY-py-wk` y luego `sudo dnf install ./py-wk-*.noarch.rpm`.
 Funciona en cualquier Fedora con Python 3.15 o posterior, sea cual sea el número `fc`. O
-genéralo desde la carpeta del programa (un clon de git):
+puede hacerse desde la carpeta del programa (un clon de git):
 
 ```sh
 sudo dnf install rpm-build python3-devel desktop-file-utils python3-tkinter
@@ -111,9 +112,9 @@ El programa se instala en `/usr/share/py-wk`, con enlaces en `/usr/bin`.
 `.deb` (`py-wk_VERSIÓN-1_all.deb`), que usa el Python y el Tk del sistema y añade los tres
 programas al `PATH` y al menú de aplicaciones, como el RPM. Necesita que el `python3` del
 sistema sea 3.15 o posterior, así que por ahora solo se instala donde la distribución lo
-tenga; en las demás, usa el AppImage. El paquete va firmado aparte
-(`py-wk_VERSIÓN-1_all.deb.asc`) con la misma clave del RPM; compruébalo, si quieres, e
-instálalo con `apt`:
+tenga; en las demás, use la AppImage. El paquete va firmado aparte
+(`py-wk_VERSIÓN-1_all.deb.asc`) con la misma clave del RPM; compruébelo, si quiere, e
+instálelo con `apt`:
 
 ```sh
 gpg --import RPM-GPG-KEY-py-wk
@@ -121,9 +122,9 @@ gpg --verify py-wk_*_all.deb.asc py-wk_*_all.deb
 sudo apt install ./py-wk_*_all.deb
 ```
 
-O añade, una vez, el repositorio APT de mis programas
-([github.com/nivaca/apt](https://github.com/nivaca/apt)), firmado con la
-misma clave; entonces `apt upgrade` trae cada versión nueva:
+O añada, una vez, el repositorio APT de mis programas
+([github.com/nivaca/apt](https://github.com/nivaca/apt)), firmado con la misma clave;
+entonces `apt upgrade` trae cada versión nueva:
 
     $ sudo curl -fsSLo /usr/share/keyrings/nivaca-archive-keyring.gpg \
         https://github.com/nivaca/apt/releases/download/stable/nivaca-archive-keyring.gpg
@@ -131,8 +132,9 @@ misma clave; entonces `apt upgrade` trae cada versión nueva:
         | sudo tee /etc/apt/sources.list.d/nivaca.list
     $ sudo apt update && sudo apt install py-wk
 
-O genéralo desde la carpeta del programa, en cualquier Linux (solo necesita Python y git):
-`python3 packaging/build-deb.py` lo escribe en `build/deb/` y lo copia en `build/release/`.
+O puede hacerse desde la carpeta del programa, en cualquier Linux (solo necesita Python y
+git): `python3 packaging/build-deb.py` lo escribe en `build/deb/` y lo copia en
+`build/release/`.
 
 **Cómo comprobar una descarga.** Cada versión publicada trae, además de los paquetes, estos
 archivos:
@@ -144,7 +146,7 @@ RPM-GPG-KEY-py-wk            la clave que los firma todos
 ```
 
 Cada archivo, y la etiqueta de la versión, van firmados con la misma clave. Para comprobar
-una descarga, importa la clave una vez y luego comprueba la firma del archivo y su suma:
+una descarga, importe la clave una vez y luego compruebe la firma del archivo y su suma:
 
 ```sh
 gpg --import RPM-GPG-KEY-py-wk
@@ -155,9 +157,9 @@ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c --ignore-missing SHA256SU
 El RPM lleva además su firma dentro (`rpm -K` la comprueba, después de `sudo rpm --import
 RPM-GPG-KEY-py-wk`). La etiqueta puede comprobarse en un clon con `git tag -v vVERSIÓN`.
 
-**Con tu propio Python** (cualquier sistema): descarga el zip de la última versión
-(`py-wk-v.VERSIÓN.zip`) o clona el repositorio, pon la carpeta donde prefieras y crea
-enlaces a los tres lanzadores en un directorio que esté en tu `PATH`:
+**Con un Python propio** (cualquier sistema): descargue el zip de la última versión
+(`py-wk-v.VERSIÓN.zip`) o clone el repositorio, ponga la carpeta donde prefiera y cree
+enlaces a los tres lanzadores en un directorio que esté en el `PATH`:
 
 ```sh
 ln -s ~/py-wk/py-wk      ~/.local/bin/
@@ -170,9 +172,9 @@ mediante un enlace. También se puede ejecutar la herramienta de línea de coman
 `python3 -m pywk PALABRA` desde dentro de la carpeta.
 
 **En el menú de aplicaciones:** `py-wk-install.py` añade la ventana, la versión de terminal
-y la línea de comandos (`py-wk (GUI)`, `py-wk (TUI)` y `py-wk (CLI)`, esta última con
-`-i`, que pide una palabra tras otra), con su icono, al menú de aplicaciones en Linux, al
-menú Inicio en Windows o a `~/Applications` en macOS. Solo escribe en tus propias carpetas,
+y la línea de comandos (`py-wk (GUI)`, `py-wk (TUI)` y `py-wk (CLI)`, esta última con `-i`,
+que pide una palabra tras otra), con su icono, al menú de aplicaciones en Linux, al menú
+Inicio en Windows o a `~/Applications` en macOS. Solo escribe en las carpetas del usuario,
 así que no hacen falta permisos de administrador:
 
 ```sh
@@ -184,7 +186,8 @@ python3 py-wk-install.py --uninstall   # quitarlas
 Con `--only-gui`, si una ejecución anterior añadió la versión de terminal y la línea de
 comandos, sus entradas se quitan.
 
-Las entradas abren el programa desde su carpeta; si mueves la carpeta, vuelve a ejecutarlo.
+Las entradas abren el programa desde su carpeta; si la carpeta cambia de lugar, vuelva a
+ejecutarlo.
 
 ## Línea de comandos: `py-wk`
 
@@ -226,14 +229,14 @@ Opciones para los ajustes (véase [Ajustes](#ajustes) más abajo): `--settings`,
 
 Los nombres de las secciones son los del Wiktionary, en inglés (`etymology`,
 `pronunciation`, `noun`, `declension`, `translations`…), y se comparan sin tener en cuenta
-mayúsculas ni números, de modo que `etymology` coincide con "Etymology 1" y "Etymology 2".
-Si la palabra no existe, el programa propone palabras parecidas. Si la entrada no cabe en la
-pantalla, se abre en `less` (o en tu `$PAGER`).
+mayúsculas ni números, de modo que `etymology` coincide con “Etymology 1” y “Etymology 2”.
+Si la palabra no existe, el programa propone palabras parecidas. Si la entrada no cabe en
+la pantalla, se abre en `less` (o en el `$PAGER` propio).
 
 Los enlaces de la entrada son hipervínculos: en las terminales que los admiten (casi todas
 las modernas, y `less`) se puede hacer clic en ellos, normalmente con `Ctrl` pulsado. Otros
 paginadores (como `most` o `more`) no pueden mostrarlos, así que en ellos la entrada se
-muestra sin enlaces. Si tu terminal los muestra como caracteres extraños, desactiva el
+muestra sin enlaces. Si la terminal los muestra como caracteres extraños, desactive el
 ajuste `cli.links`.
 
 El código de salida es `0` si todo va bien, `1` si no se encontró nada y `2` si hubo un
@@ -242,13 +245,13 @@ error de red.
 ## Interfaz de terminal: `py-wk-tui`
 
 ```sh
-py-wk-tui            # empieza con la pantalla vacía; pulsa / para buscar
+py-wk-tui            # empieza con la pantalla vacía; pulse / para buscar
 py-wk-tui rosa       # abre directamente la palabra
 py-wk-tui rosa -l la
 ```
 
 A la izquierda hay un índice con las lenguas y las secciones; a la derecha, la entrada.
-Teclas principales (pulsa `?` dentro del programa para ver la lista completa):
+Teclas principales (pulse `?` dentro del programa para ver la lista completa):
 
 | Tecla                | Acción                                          |
 |----------------------|-------------------------------------------------|
@@ -298,7 +301,7 @@ py-wk-gui rosa --dark --size 13       # oscuro y más grande solo esta vez (tamb
   `Ctrl+V`): actúan sobre el cuadro de búsqueda, el de las lenguas y el de buscar en la
   página, y Copy también sobre el texto seleccionado en la entrada. Lo que no se puede
   hacer en ese momento aparece en gris.
-- Índice en árbol: haz clic en una sección para ir a ella; se actualiza al desplazarte.
+- Índice en árbol: con un clic en una sección se va a ella; se actualiza al desplazarte.
 - Selector con las lenguas de la página actual; también se puede escribir `en,la`.
 - Casillas para mostrar u ocultar las citas y las tablas.
 - Búsqueda en la página (`Ctrl+F`, después `F3` / `Mayús+F3`), con todas las coincidencias
@@ -365,7 +368,7 @@ Qué se puede cambiar:
 | `tui.show_contents`             | `true`  | el panel del índice                              |
 | `tui.contents_width`            | `30`    | su anchura, en columnas                          |
 | `tui.colors`                    | `true`  | colores en la interfaz de terminal               |
-| `tui.mouse`                     | `true`  | uso del ratón; desactívalo para seleccionar texto como siempre |
+| `tui.mouse`                     | `true`  | uso del ratón; desactívelo para seleccionar texto como siempre |
 | `tui.wheel_lines`               | `3`     | líneas por cada paso de la rueda                 |
 | `gui.show_contents`             | `true`  | el panel del índice                              |
 | `gui.contents_width`            | `250`   | su anchura, en píxeles                           |
@@ -382,16 +385,14 @@ Qué se puede cambiar:
 Formas de cambiarlos:
 
 - **Línea de comandos:**
-  ```sh
-  py-wk --settings                         # listarlos todos, con sus valores actuales
-  py-wk --configure                        # pequeño menú interactivo
-  py-wk --set general.languages=la,en      # cambiar uno (se puede repetir)
-  py-wk --set preferred_languages=la       # la sección se puede omitir si no es ambigua
-  py-wk --unset general.languages          # volver al valor por defecto
-  py-wk --edit-settings                    # abrir el archivo en $VISUAL / $EDITOR
-  py-wk --clear-cache                      # borrar las páginas guardadas en disco
-  ```
-- **Interfaz de terminal:** pulsa `S`. Enter cambia el ajuste seleccionado (los de sí/no y
+  ```sh py-wk --settings                         # listarlos todos, con sus valores
+  actuales py-wk --configure                        # pequeño menú interactivo py-wk --set
+  general.languages=la,en      # cambiar uno (se puede repetir) py-wk --set
+  preferred_languages=la       # la sección se puede omitir si no es ambigua py-wk --unset
+  general.languages          # volver al valor por defecto py-wk --edit-settings                    #
+  abrir el archivo en $VISUAL / $EDITOR py-wk --clear-cache                      # borrar
+  las páginas guardadas en disco ```
+- **Interfaz de terminal:** pulse `S`. Intro cambia el ajuste seleccionado (los de sí/no y
   los de opciones cambian directamente; los demás piden el valor), `d` restablece el valor
   por defecto y `Esc` cierra. Los cambios se guardan al momento.
 - **Ventana:** *File → Settings…* (`Ctrl+,`, o el botón “⚙ Settings”). Las pestañas son
@@ -469,7 +470,7 @@ generan los iconos. No van dentro de los paquetes.
 | `tools/test.py`            | corre las pruebas (`tests/`, con unittest), cada archivo en un proceso propio, tantos a la vez como procesadores haya, primero los más lentos. `-v` muestra cada archivo al terminar; nombres o patrones eligen cuáles. |
 | `tools/bundle-zip.py`      | genera `build/release/py-wk-v.VERSIÓN.zip`: el programa, los iconos y los documentos, sin archivos ocultos, `__pycache__` ni las herramientas, con un archivo `COMMIT` (que muestran `--version` y *About*). `--list` solo lista los archivos. |
 | `tools/bundle-appimage.py` | genera `build/release/py-wk-v.VERSIÓN-x86_64.AppImage`, con un Python propio (de [python-appimage](https://github.com/niess/python-appimage)) y el programa como en el zip. La primera vez descarga ese Python, [appimagetool](https://github.com/AppImage/appimagetool) y el runtime de la AppImage en `~/.cache/py-wk-build`: versiones fijas, cada una comprobada por su SHA-256 siempre (un archivo cambiado upstream detiene la construcción). `--python` y `--appimagetool` permiten indicar otros. |
-| `tools/release.py`         | corre primero las pruebas en el entorno de uv (`uv sync --locked`, que también revisa que `uv.lock` siga a `pyproject.toml`, y `uv run --locked tools/test.py`; `--no-tests` las omite), y luego publica la etiqueta `vVERSIÓN` en GitHub (`gh`) con el zip, el AppImage, el `.deb` (`--no-deb` lo omite) y el RPM firmado (`--no-rpm` lo omite), que antes envía a Copr (`copr-cli`, que espera la construcción; `--no-copr` lo omite), de modo que nada llega a GitHub si allí falla: los genera, firma cada uno (`tools/sign_release.py`: `ARCHIVO.asc`, `SHA256SUMS` y su firma, comprobadas todas con solo la clave publicada), pone una etiqueta firmada, sube y crea o actualiza la versión, con la clave pública. Todo, salvo el RPM, se hace en `build/release/` (el depósito para Zenodo en `build/zenodo/`, el `.deb` primero en `build/deb/`), y las tres carpetas se borran al final, una vez publicado: solo se guarda el RPM, en `build/rpm/` y su copia en `dist/`. Muestra antes los comandos y pregunta; `--dry-run` solo los muestra. Véase `--help`. |
+| `tools/release.py`         | corre primero las pruebas en el entorno de uv (`uv sync --locked`, que también revisa que `uv.lock` siga a `pyproject.toml`, y `uv run --locked tools/test.py`; `--no-tests` las omite), y luego publica la etiqueta `vVERSIÓN` en GitHub (`gh`) con el zip, la AppImage, el `.deb` (`--no-deb` lo omite) y el RPM firmado (`--no-rpm` lo omite), que antes envía a Copr (`copr-cli`, que espera la construcción; `--no-copr` lo omite), de modo que nada llega a GitHub si allí falla: los genera, firma cada uno (`tools/sign_release.py`: `ARCHIVO.asc`, `SHA256SUMS` y su firma, comprobadas todas con solo la clave publicada), pone una etiqueta firmada, sube y crea o actualiza la versión, con la clave pública. Todo, salvo el RPM, se hace en `build/release/` (el depósito para Zenodo en `build/zenodo/`, el `.deb` primero en `build/deb/`), y las tres carpetas se borran al final, una vez publicado: solo se guarda el RPM, en `build/rpm/` y su copia en `dist/`. Muestra antes los comandos y pregunta; `--dry-run` solo los muestra. Véase `--help`. |
 | `tools/screenshots.py`     | toma las capturas de los tres programas en `docs/img/` (la ventana clara y oscura), con ajustes y caché propios, de modo que no toca los tuyos. Necesita tmux, ImageMagick, Chrome o Chromium, y Xvfb o una pantalla. |
 | `tools/icons.py`           | genera de nuevo todos los iconos a partir de `icons/py-wk.svg`: los PNG y los iconos de Linux, macOS y Windows. Cada tamaño lo dibuja Inkscape (también como Flatpak) a partir del SVG; el `.icns` y el `.ico` se montan con Pillow. `--dry-run` solo muestra cómo se ejecutaría Inkscape. |
 
@@ -477,12 +478,13 @@ El RPM lo genera `packaging/build-rpm.sh` a partir de `packaging/py-wk.spec`, en
 `build/rpm/`. `--sign` lo firma solo con la clave del proyecto (`SIGNING_KEY` en el script;
 `--sign=CLAVE` para otra), y se detiene si esa clave no está en el llavero de la máquina.
 Las versiones publicadas van todas firmadas con la clave del autor, de huella
-`8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948`; hay una copia de la clave pública en `packaging/RPM-GPG-KEY-py-wk`; `packaging/COPR.org` explica cómo se publica en Copr.
+`8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948`; hay una copia de la clave pública en
+`packaging/RPM-GPG-KEY-py-wk`; `packaging/COPR.org` explica cómo se publica en Copr.
 
-El `.deb` lo genera `packaging/build-deb.py`, en `build/deb/` (y lo copia en `build/release/`), sin
-más que la biblioteca estándar de Python, de modo que también se puede hacer en Fedora.
-Instala los mismos archivos que el RPM. `--sign` añade una firma aparte (`.deb.asc`) con la
-misma clave.
+El `.deb` lo genera `packaging/build-deb.py`, en `build/deb/` (y lo copia en
+`build/release/`), sin más que la biblioteca estándar de Python, de modo que también se
+puede hacer en Fedora. Instala los mismos archivos que el RPM. `--sign` añade una firma
+aparte (`.deb.asc`) con la misma clave.
 
 La versión está en `pywk/__init__.py` y en `pyproject.toml` (luego `uv lock`, para
 `uv.lock`; una prueba revisa que las tres coincidan), y la del RPM en
@@ -490,28 +492,28 @@ La versión está en `pywk/__init__.py` y en `pyproject.toml` (luego `uv lock`, 
 
 ## Notas
 
-- El Wiktionary limita el número de peticiones. Si haces muchas en poco tiempo puedes
+- El Wiktionary limita el número de peticiones. Si se hacen muchas en poco tiempo se puede
   recibir un error “Too Many Requests”; el programa espera y lo vuelve a intentar varias
-  veces de forma automática, pero si el error continúa, espera un minuto. La caché en
-  disco ayuda a evitarlo.
+  veces de forma automática, pero si el error continúa, espere un minuto. La caché en disco
+  ayuda a evitarlo.
 - El contenido de las entradas procede del Wiktionary y de sus autores, bajo la licencia
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). py-wk solo lo
-  muestra; respeta esa licencia si copias textos de las entradas.
+  muestra; respete esa licencia si copia textos de las entradas.
 - py-wk no es un proyecto oficial del Wiktionary ni de la Fundación Wikimedia.
 
 ## Licencia
 
 Copyright © 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 
-Este programa es software libre: puedes redistribuirlo o modificarlo según los términos de
+Este programa es software libre: puede redistribuirlo o modificarlo según los términos de
 la Licencia Pública General de GNU publicada por la Free Software Foundation, ya sea la
-versión 3 de la Licencia o (a tu elección) cualquier versión posterior.
+versión 3 de la Licencia o (a su elección) cualquier versión posterior.
 
 Este programa se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA;
 ni siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO
 PARTICULAR. Consulta el archivo [LICENSE](LICENSE) para más detalles. (El texto legal
 vinculante es la versión original en inglés.)
 
-El software libre que py-wk usa o lleva consigo (en el AppImage), y las herramientas con
+El software libre que py-wk usa o lleva consigo (en la AppImage), y las herramientas con
 que se hace, están listados con sus licencias en
 [docs/LICENCIAS_es.md](docs/LICENCIAS_es.md).

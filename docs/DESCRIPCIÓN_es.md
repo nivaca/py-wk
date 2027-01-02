@@ -1,10 +1,10 @@
-# py-wk 1.21: descripción
+# py-wk 1.22: descripción
 
 *[Read in English](DESCRIPTION.md)*
 
 ## Análisis
 
-py-wk es un programa pequeño para consultar el Wiktionary en inglés (https://en.wiktionary.org) sin abrir el navegador. Se le da una palabra o una expresión de cualquier lengua y muestra la entrada completa del Wiktionary, con un formato limpio, en la terminal o en una ventana de escritorio. Se llamó primero *py-wkt* y, de la 1.4 a la 1.15, *py-wtk*; los dos nombres solo diferían en el orden de dos letras y se confundían con facilidad (había a la vez una carpeta `~/.config/py-wkt` y otra `~/.config/py-wtk`), de modo que en la 1.16 pasó a llamarse *py-wk*. py-wk es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior. El contenido de las entradas procede del Wiktionary y de sus colaboradores, bajo la licencia CC BY-SA 4.0; py-wk solo lo muestra, y no es un proyecto oficial del Wiktionary ni de la Fundación Wikimedia. Usa Python y su biblioteca estándar (bajo la licencia de la Python Software Foundation), con Tcl/Tk y ncurses (bajo licencias permisivas); el AppImage lleva además las bibliotecas de su propio Python. `docs/LICENCIAS_es.md` las enumera todas, con las herramientas con que se hace py-wk y sus licencias.
+py-wk es un programa pequeño para consultar el Wiktionary en inglés (https://en.wiktionary.org) sin abrir el navegador. Se le da una palabra o una expresión de cualquier lengua y muestra la entrada completa del Wiktionary, con un formato limpio, en la terminal o en una ventana de escritorio. Se llamó primero *py-wkt* y, de la 1.4 a la 1.15, *py-wtk*; los dos nombres solo diferían en el orden de dos letras y se confundían con facilidad (había a la vez una carpeta `~/.config/py-wkt` y otra `~/.config/py-wtk`), de modo que en la 1.16 pasó a llamarse *py-wk*. py-wk es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior. El contenido de las entradas procede del Wiktionary y de sus colaboradores, bajo la licencia CC BY-SA 4.0; py-wk solo lo muestra, y no es un proyecto oficial del Wiktionary ni de la Fundación Wikimedia. Usa Python y su biblioteca estándar (bajo la licencia de la Python Software Foundation), con Tcl/Tk y ncurses (bajo licencias permisivas); la AppImage lleva además las bibliotecas de su propio Python. `docs/LICENCIAS_es.md` las enumera todas, con las herramientas con que se hace py-wk y sus licencias.
 
 Está pensado para quienes consultan palabras a menudo: estudiantes y profesores de lenguas (latín, griego, español, inglés…), traductores, filólogos y, en general, cualquiera que quiera la información del Wiktionary sin el desorden ni la lentitud de la página web. De ahí salieron los requisitos. Lo primero era mostrar la entrada entera, no solo las definiciones: etimología, pronunciación, definiciones con ejemplos y citas fechadas, notas de uso, tablas de flexión (declinaciones y conjugaciones, bien alineadas), sinónimos, términos derivados y relacionados, descendientes, traducciones, referencias y lecturas adicionales. Lo segundo, poder quedarse solo con lo que interesa: unas lenguas, unas secciones o una vista breve con solo las definiciones.
 
@@ -26,7 +26,7 @@ El Wiktionary guarda cada grafía en su propia página: *apostrofo* es la italia
 
 ## Implementación
 
-Está escrito en Python 3.15 o superior y usa solo la biblioteca estándar, sin paquetes externos: `urllib`, `html.parser`, `textwrap`, `curses`, `tkinter` y `tomllib`. El paquete `pywk/` tiene 16 módulos, unas 5700 líneas.
+Está escrito en Python 3.15 o posterior y usa solo la biblioteca estándar, sin paquetes externos: `urllib`, `html.parser`, `textwrap`, `curses`, `tkinter` y `tomllib`. El paquete `pywk/` tiene 16 módulos, unas 5700 líneas.
 
 La línea de comandos usa `argparse`. Escribe la entrada con colores, la pasa a un paginador cuando es larga y tiene un modo interactivo (`-i`) que pide una palabra tras otra; con `--json` da la entrada en JSON estructurado. La pantalla completa para la terminal usa `curses`, y la ventana, Tkinter. Las dos tienen un índice por lenguas y secciones, búsqueda dentro de la página, historial con atrás y adelante, recarga y una pantalla o ventana de ajustes con todas las opciones. En la ventana, además, se sugieren palabras mientras se escribe y un doble clic en cualquier palabra la busca. Si una palabra no existe, se proponen otras parecidas.
 
@@ -40,9 +40,9 @@ Desde la versión 1.2, los enlaces de una entrada funcionan en los tres programa
 
 ### Distribución
 
-El programa se distribuye como un zip (o un clon del repositorio) para cualquier sistema con Python 3.15 o posterior, con tres lanzadores que se enlazan en el `PATH`; como un AppImage para Linux, que lleva su propio Python, y, desde la 1.7, como un paquete RPM para Fedora, en Copr y, firmado, con cada versión publicada, que usa el Python y el Tk del sistema, y, desde la 1.17, como un `.deb` para Debian y Ubuntu, que instala lo mismo. El zip y el AppImage llevan el commit del que se hicieron, que muestran `--version` y *About*.
+El programa se distribuye como un zip (o un clon del repositorio) para cualquier sistema con Python 3.15 o posterior, con tres lanzadores que se enlazan en el `PATH`; como una AppImage para Linux, que lleva su propio Python, y, desde la 1.7, como un paquete RPM para Fedora, en Copr y, firmado, con cada versión publicada, que usa el Python y el Tk del sistema, y, desde la 1.17, como un `.deb` para Debian y Ubuntu, que instala lo mismo. El zip y la AppImage llevan el commit del que se hicieron, que muestran `--version` y *About*.
 
-Los guiones de `tools/` generan el zip y el AppImage, publican las versiones, toman las capturas del README y regeneran los iconos a partir de un único SVG. `tools/release.py` publica cada versión en GitHub, con el zip, el AppImage y el `.deb` y el RPM firmados (que genera `packaging/`); el RPM va antes a Copr y, si falla allí, no se publica nada.
+Los guiones de `tools/` generan el zip y la AppImage, publican las versiones, toman las capturas del README y regeneran los iconos a partir de un único SVG. `tools/release.py` publica cada versión en GitHub, con el zip, la AppImage y el `.deb` y el RPM firmados (que genera `packaging/`); el RPM va antes a Copr y, si falla allí, no se publica nada.
 
 ### El paquete .deb
 
@@ -58,9 +58,9 @@ A fines de 2026 se auditó el programa entero, junto con su lanzador de KRunner.
 
 ## Plataforma
 
-Funciona en Linux, Windows y macOS, y usa las carpetas habituales de ajustes y de caché de cada sistema. Necesita Python 3.15 o superior; para la ventana hace falta Tkinter, que viene en los instaladores de python.org y que en algunas distribuciones de Linux es un paquete aparte, como `python3-tkinter` o `python3-tk`. El AppImage para Linux no necesita nada más. El RPM es para Fedora 45 o posterior; el `.deb`, para un Debian o un Ubuntu cuyo `python3` sea 3.15 o posterior.
+Funciona en Linux, Windows y macOS, y usa las carpetas habituales de ajustes y de caché de cada sistema. Necesita Python 3.15 o posterior; para la ventana hace falta Tkinter, que viene en los instaladores de python.org y que en algunas distribuciones de Linux es un paquete aparte, como `python3-tkinter` o `python3-tk`. La AppImage para Linux no necesita nada más. El RPM es para Fedora 45 o posterior; el `.deb`, para un Debian o un Ubuntu cuyo `python3` sea 3.15 o posterior.
 
-En pantallas de alta resolución, la ventana sigue la escala del escritorio (`Xft.dpi`); desde la 1.7, también con el Tk 8.6 del AppImage, que no la lee y dejaba la ventana muy pequeña. Desde la 1.14 lo hace también cuando la configuración de fontconfig fija otra resolución para las fuentes, como 96 DPI, que dejaba el texto del RPM a la mitad de su tamaño en una pantalla al 200 %; el tamaño de la ventana se guarda en píxeles a 96 DPI y se escala al abrirla.
+En pantallas de alta resolución, la ventana sigue la escala del escritorio (`Xft.dpi`); desde la 1.7, también con el Tk 8.6 de la AppImage, que no la lee y dejaba la ventana muy pequeña. Desde la 1.14 lo hace también cuando la configuración de fontconfig fija otra resolución para las fuentes, como 96 DPI, que dejaba el texto del RPM a la mitad de su tamaño en una pantalla al 200 %; el tamaño de la ventana se guarda en píxeles a 96 DPI y se escala al abrirla.
 
 Necesita conexión a internet para descargar las páginas, aunque las que ya están en la caché se muestran sin volver a pedirlas.
 
@@ -68,6 +68,6 @@ Necesita conexión a internet para descargar las páginas, aunque las que ya est
 
 Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15, y con git, con su repositorio en GitHub (`nivaca/py-wk`; la dirección vieja, `nivaca/py-wtk`, lleva allí). El RPM se publica en Copr, en el proyecto `nivaca/py-wk` (hasta la 1.15, `nivaca/py-wtk`, pues Copr no permite renombrar un proyecto). Cada versión se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar, `tools/sign_release.py` comprueba cada firma con la clave pública que va con la versión. Una versión pasa primero por Copr, y solo si se construye allí recibe la etiqueta y llega a GitHub; luego va a Zenodo, con un DOI propio, y el `.deb` al repositorio APT de los programas del autor (`nivaca/apt`). Desde la 1.19 ya no se publica en Codeberg. Desde la 1.20, la carpeta es además un proyecto de uv (`pyproject.toml`, `uv.lock`): `uv sync` y `uv run ./py-wk PALABRA` lo corren desde el código, y `tools/release.py` corre las pruebas en ese entorno antes de construir nada.
 
-Para usarlo no hay que instalar nada: se descarga el AppImage y se ejecuta, o se descomprime el zip y se ejecutan sus lanzadores (`py-wk`, `py-wk-tui`, `py-wk-gui`). Si se quiere, `python3 py-wk-install.py` añade accesos al menú de aplicaciones, con su icono y sin permisos de administrador. Los ajustes quedan en la carpeta de configuración del usuario (`~/.config/py-wk/config.toml` en Linux) y la caché en su carpeta de caché (`~/.cache/py-wk` en Linux).
+Para usarlo no hay que instalar nada: se descarga la AppImage y se ejecuta, o se descomprime el zip y se ejecutan sus lanzadores (`py-wk`, `py-wk-tui`, `py-wk-gui`). Si se quiere, `python3 py-wk-install.py` añade accesos al menú de aplicaciones, con su icono y sin permisos de administrador. Los ajustes quedan en la carpeta de configuración del usuario (`~/.config/py-wk/config.toml` en Linux) y la caché en su carpeta de caché (`~/.cache/py-wk` en Linux).
 
 Las instrucciones completas de instalación y de uso están en el [README](../README.es.md); los cambios de cada versión, en [NOTES.es.md](NOTES.es.md).

@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.22
+
+**Documentation.** The documentation was revised, in English and in Spanish: plainer
+wording, no contractions, and curly quotes in the Spanish, which now addresses the reader
+as “usted”. The program itself works as in 1.21.
+
 ## 1.21
 
 **Safer pages in the terminal.** The control characters a page could bring (an ESC, or
@@ -59,10 +65,11 @@ says how to check a download. `tools/release.py` always makes the signed RPM now
 **A package for Debian and Ubuntu.** The releases now have a `.deb`
 (`py-wk_1.17-1_all.deb`), which installs the same as the RPM: the three programs in
 `/usr/bin`, the menu entries, the icons and the documents, on the Python and Tk of the
-system. It is signed apart (`.deb.asc`) with the key of the RPM. It needs Python 3.15 as the
-system's `python3`, which Debian and Ubuntu do not have yet; until they do, the AppImage
-is the way there. `packaging/build-deb.py` makes it, with the Python standard library only,
-and `tools/release.py` attaches it to every release (`--no-deb` leaves it out).
+system. It is signed apart (`.deb.asc`) with the key of the RPM. It needs Python 3.15 as
+the system's `python3`, which Debian and Ubuntu do not have yet; until they do, the
+AppImage is the way there. `packaging/build-deb.py` makes it, with the Python standard
+library only, and `tools/release.py` attaches it to every release (`--no-deb` leaves it
+out).
 
 ## 1.16
 
@@ -95,14 +102,14 @@ version, with their dates.
 
 ## 1.14
 
-**The text follows the scaling of a hi-res display.** On a display scaled to 200%, the
-window's text could come out at half its size while the window and its controls were
-scaled: Tk 9, which the RPM uses, leaves the sizes of the fonts to fontconfig, and a rule
-in the user's fontconfig settings that fixes the DPI (at 96, for instance) won over the
-desktop's scaling. The window now gives fontconfig the desktop's DPI, after the user's own
-rules, which are otherwise kept. The size of the window is now kept in pixels at 96 DPI and
-scaled when it opens, like the width of the contents pane, so a size saved at 100% is not
-too small at 200%.
+**The text follows the scaling of a high-resolution display.** On a display scaled to
+200%, the window's text could come out at half its size while the window and its controls
+were scaled: Tk 9, which the RPM uses, leaves the sizes of the fonts to fontconfig, and a
+rule in the user's fontconfig settings that fixes the DPI (at 96, for instance) won over
+the desktop's scaling. The window now gives fontconfig the desktop's DPI, after the user's
+own rules, which are otherwise kept. The size of the window is now kept in pixels at 96
+DPI and scaled when it opens, like the width of the contents pane, so a size saved at 100%
+is not too small at 200%.
 
 **A new contact address.** The author's address in the files and the package is now
 nicolasvaughan@proton.me.
@@ -130,20 +137,21 @@ is the same.
 
 ## 1.10
 
-**Copying and pasting.** The window has an *Edit* menu with Cut, Copy and Paste
-(`Ctrl+X`, `Ctrl+C`, `Ctrl+V`), for the search box, the languages and the find box, and
-Copy also for the text selected in the entry; what can't be done at the moment is greyed
-out. In the terminal interface, `y` (or `F7`) copies the whole entry as plain text, through
-the system's clipboard program or, if there is none, through the terminal itself.
+**Copying and pasting.** The window has an *Edit* menu with Cut, Copy and Paste (`Ctrl+X`,
+`Ctrl+C`, `Ctrl+V`), for the search box, the languages and the find box, and Copy also for
+the text selected in the entry; what cannot be done at the moment is greyed out. In the
+terminal interface, `y` (or `F7`) copies the whole entry as plain text, through the
+system's clipboard program or, if there is none, through the terminal itself.
 
 **A Flatpak.** Each release now has `py-wtk-v.VERSION-x86_64.flatpak` too, with the three
 programs, their menu entries and the icon, which runs on any Linux with Flatpak:
-`flatpak install --user py-wtk-v.*-x86_64.flatpak`, then `flatpak run io.github.nivaca.PyWtk`
-(the window). Its runtime comes from Flathub.
+`flatpak install --user py-wtk-v.*-x86_64.flatpak`, then
+`flatpak run io.github.nivaca.PyWtk` (the window). Its runtime comes from Flathub.
 
 **The contents pane follows the size of the text.** Its rows had a fixed height, so with a
-bigger text (`Ctrl++`) or on a scaled hi-res display the items overlapped; now they are as
-tall as their text. On a scaled display the pane is also as wide as it should be.
+bigger text (`Ctrl++`) or on a scaled high-resolution display the items overlapped; now
+they are as tall as their text. On a scaled display the pane is also as wide as it should
+be.
 
 ## 1.9
 
@@ -168,16 +176,16 @@ installed an earlier RPM from a release, import the new key once:
 
 ## 1.7
 
-**The window follows the desktop's scaling on hi-res displays.** With the desktop scaled
-(for example at 200% in Plasma), the window of the AppImage came out very small: its Tk
-ignored the scaling that the desktop gives to X11 programs (`Xft.dpi`). Now the window
-reads it, and the text and the size of the window grow with it.
+**The window follows the desktop's scaling on high-resolution displays.** With the desktop
+scaled (for example at 200% in Plasma), the window of the AppImage came out very small:
+its Tk ignored the scaling that the desktop gives to X11 programs (`Xft.dpi`). Now the
+window reads it, and the text and the size of the window grow with it.
 
 **A package for Fedora.** py-wtk is now an RPM, which uses the Python and Tk of the system
 and adds the three programs to the `PATH` and to the applications menu. It is on
-[Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/), so `dnf upgrade` brings each
-new version (`sudo dnf copr enable nivaca/py-wtk && sudo dnf install py-wtk`), and the
-releases have it too, signed, with its public key.
+[Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/), so `dnf upgrade` brings
+each new version (`sudo dnf copr enable nivaca/py-wtk && sudo dnf install py-wtk`), and
+the releases have it too, signed, with its public key.
 
 ## 1.6
 
@@ -210,7 +218,7 @@ reported clearly.
 
 **The same messages in the three programs.** The size of the disk cache is shown in the
 same way everywhere ("2 pages, 192.7 KB"; the terminal interface said "1 pages"), and so
-is the message for a language that the page doesn't have. In the window, "Open in
+is the message for a language that the page does not have. In the window, "Open in
 browser" and "Clear disk cache" now say in the status line what they did. In the command
 line, a network error while searching (`-s`) gives a clear message.
 
@@ -240,8 +248,8 @@ The screenshots of the README are updated.
 **Clickable links.** The links of an entry now work in all three programs. A link to
 another entry opens it in the program, at the language of the link (`rosa#Latin` opens
 "rosa" at Latin); the other links (Wikipedia, the appendices of Wiktionary, other
-dictionaries…) open in the web browser. Links to pages that don't exist yet, footnotes and
-edit links are not clickable.
+dictionaries…) open in the web browser. Links to pages that do not exist yet, footnotes
+and edit links are not clickable.
 
 - **Window (`py-wtk-gui`):** the links are in the link colour and get underlined
   under the mouse; one click opens them, and the status line says where they go.
@@ -252,7 +260,7 @@ edit links are not clickable.
   on the screen, to open one with the keyboard.
 - **Command line (`py-wtk`):** the links are hyperlinks (OSC 8), which most modern
   terminals and `less` make clickable. Only with colours, so `--json`, `--no-color` and
-  the output to other programs don't change. New setting `cli.links` (on by default), to
+  the output to other programs do not change. New setting `cli.links` (on by default), to
   turn them off in the terminals that show them as stray characters.
 
 The text of the entries is the same as before.
@@ -262,9 +270,9 @@ have options too, like `rosa -l la`; the options given with `-i` apply to all of
 `Ctrl-D` or `Ctrl-C` ends it.
 
 **Installer.** `py-wtk-install.py` also adds `py-wtk (CLI)` to the applications menu,
-which opens `py-wtk -i` in a terminal. The entries are now only in the categories
-Office and Dictionary, so they don't appear twice in some menus. Run it again to get
-the new entry.
+which opens `py-wtk -i` in a terminal. The entries are now only in the categories Office
+and Dictionary, so they do not appear twice in some menus. Run it again to get the new
+entry.
 
 **Other changes.** `py-wtk-tui` started without a terminal (for example from a menu whose
 terminal emulator is missing) says so, instead of failing with a curses error.

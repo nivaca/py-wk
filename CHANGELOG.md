@@ -3,12 +3,17 @@
 All notable changes to py-wk (called py-wtk up to 1.15, and py-wkt before
 1.4). The releases, with the zip, the AppImage, the signed RPM and (since
 1.17) the signed `.deb`, are on
-[GitHub](https://github.com/nivaca/py-wk/releases); the RPM
-is also on [Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wk/)
-(up to 1.15, in [nivaca/py-wtk](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/)).
-The entries keep the names each version had.
-The git history begins with 1.4: versions 1.0 to 1.3 are taken from the
-release notes in `docs/NOTES.md`, which give no dates.
+[GitHub](https://github.com/nivaca/py-wk/releases); the RPM is also on
+[Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wk/) (up to 1.15,
+in [nivaca/py-wtk](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/)).
+The entries keep the names each version had. The git history begins with
+1.4: versions 1.0 to 1.3 are taken from the release notes in
+`docs/NOTES.md`, which give no dates.
+
+## 1.22 — 2027-01-01
+
+- The documentation was revised, in English and in Spanish: plainer wording,
+  no contractions, and curly quotes in the Spanish.
 
 ## 1.21 — 2026-12-29
 
@@ -72,14 +77,14 @@ release notes in `docs/NOTES.md`, which give no dates.
   in `build/release/`, not in `dist/`, which keeps only the newest RPM,
   zip and source tarball.
 
-- `tools/zenodo.py`: the description of the deposit is now the whole
-  README of the tag, in HTML. The draft also gets the contributor (the
-  project leader), the languages, the copyright, the repository on GitHub,
-  the programming language and the development status, these last through
-  Zenodo's records API (its deposit API doesn't take them). The token can
-  be kept in the desktop keyring (`secret-tool store --label="Zenodo
-  token" service zenodo`) instead of `$ZENODO_TOKEN`; `tools/zenodo.py
-  check-token` says whether there is one.
+- `tools/zenodo.py`: the description of the deposit is now the whole README
+  of the tag, in HTML. The draft also gets the contributor (the project
+  leader), the languages, the copyright, the repository on GitHub, the
+  programming language and the development status, these last through
+  Zenodo's records API (its deposit API does not take them). The token can
+  be kept in the desktop keyring
+  (`secret-tool store --label="Zenodo token" service zenodo`) instead of
+  `$ZENODO_TOKEN`; `tools/zenodo.py check-token` says whether there is one.
 
 - `tools/zenodo.py` prepares the deposit of a release for Zenodo. `collect`
   puts in `build/zenodo/` the tree of the tag as
@@ -141,12 +146,12 @@ release notes in `docs/NOTES.md`, which give no dates.
 
 ## 1.14 — 2026-11-20
 
-- **The text follows the scaling of a hi-res display.** On a display
-  scaled to 200%, the window's text could come out at half its size:
-  Tk 9, which the RPM uses, leaves the sizes of the fonts to fontconfig,
-  and a rule in the user's fontconfig settings that fixed the DPI (at 96,
-  for instance) won over the desktop's scaling. The window now gives
-  fontconfig the desktop's DPI, after the user's own rules.
+- **The text follows the scaling of a high-resolution display.** On a
+  display scaled to 200%, the window's text could come out at half its size:
+  Tk 9, which the RPM uses, leaves the sizes of the fonts to fontconfig, and
+  a rule in the user's fontconfig settings that fixed the DPI (at 96, for
+  instance) won over the desktop's scaling. The window now gives fontconfig
+  the desktop's DPI, after the user's own rules.
 - The size of the window is kept in pixels at 96 DPI and scaled when it
   opens, like the width of the contents pane, so a size saved at 100% is
   not too small at 200%.
@@ -206,8 +211,8 @@ release notes in `docs/NOTES.md`, which give no dates.
 
 ## 1.7 — 2026-11-11
 
-- **The window follows the desktop's scaling on hi-res displays.** The
-  window of the AppImage came out very small with the desktop scaled (at
+- **The window follows the desktop's scaling on high-resolution displays.**
+  The window of the AppImage came out very small with the desktop scaled (at
   200% in Plasma, for instance), as its Tk ignored `Xft.dpi`. It now reads
   it, and the text and the window grow with it.
 - **A package for Fedora**: an RPM that uses the Python and Tk of the

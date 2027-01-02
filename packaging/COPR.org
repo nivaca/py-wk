@@ -65,7 +65,7 @@ copr-cli create py-wk \
 All RPMs are signed with one key, the same on all the author's machines:
 =81870643CA221AF90C30554EBE6832CD35994948= (Nicolas Vaughan, RPM signing, ed25519, 2026).
 =build-rpm.sh= pins it (=SIGNING_KEY=); =--sign= uses only that key and stops
-if it isn't in this machine's keyring, and =release.py= checks for it
+if it is not in this machine's keyring, and =release.py= checks for it
 first. A copy of the public key is in =packaging/RPM-GPG-KEY-py-wk=; the
 one exported next to the RPMs must match it, and it is published with
 every release.

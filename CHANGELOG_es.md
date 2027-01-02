@@ -1,14 +1,21 @@
 # Registro de cambios
 
-Los cambios notables de py-wk (llamado py-wtk hasta la 1.15, y py-wkt
-antes de la 1.4). Las versiones publicadas, con el zip, la AppImage, el RPM
+Los cambios notables de py-wk (llamado py-wtk hasta la 1.15, y py-wkt antes
+de la 1.4). Las versiones publicadas, con el zip, la AppImage, el RPM
 firmado y (desde la 1.17) el `.deb` firmado, están en
-[GitHub](https://github.com/nivaca/py-wk/releases); el RPM
-está también en [Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wk/)
-(hasta la 1.15, en [nivaca/py-wtk](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/)).
-Cada entrada conserva el nombre que tenía su versión.
-La historia de git empieza con la 1.4: las versiones 1.0 a 1.3 se toman de
-las notas de versión de `docs/NOTES.md`, que no dan fechas.
+[GitHub](https://github.com/nivaca/py-wk/releases); el RPM está también en
+[Copr](https://copr.fedorainfracloud.org/coprs/nivaca/py-wk/) (hasta la
+1.15, en
+[nivaca/py-wtk](https://copr.fedorainfracloud.org/coprs/nivaca/py-wtk/)).
+Cada entrada conserva el nombre que tenía su versión. La historia de git
+empieza con la 1.4: las versiones 1.0 a 1.3 se toman de las notas de versión
+de `docs/NOTES.md`, que no dan fechas.
+
+## 1.22 — 2027-01-01
+
+- La documentación, revisada en español y en inglés: redacción más llana, y
+  comillas “ ” en español.
+- El README en español trata de usted a quien lo lee.
 
 ## 1.21 — 2026-12-29
 
@@ -43,14 +50,14 @@ las notas de versión de `docs/NOTES.md`, que no dan fechas.
 ## 1.20 — 2026-12-08
 
 - Una palabra buscada sin tildes trae también las entradas de la misma
-  palabra con ellas: `apostrofo` muestra, después de sus propias lenguas,
-  el español `apóstrofo` y el italiano `apostrofò`, cada uno bajo su lengua
-  con la palabra al lado. Son las palabras de la línea “See also” de la
-  página que solo difieren en acentos u otros diacríticos (en los dos
-  sentidos); una palabra sin página propia (`murcielago`) se busca con el
-  buscador de Wiktionary, que no tiene en cuenta los acentos. El nuevo
-  ajuste `general.accent_variants` (activo por defecto) lo desactiva. En
-  `--json`, las lenguas de esas otras páginas llevan la clave `"page"`.
+  palabra con ellas: `apostrofo` muestra, después de sus propias lenguas, el
+  español `apóstrofo` y el italiano `apostrofò`, cada uno bajo su lengua con
+  la palabra al lado. Son las palabras de la línea “See also” de la página
+  que solo difieren en acentos u otros diacríticos (en los dos sentidos);
+  una palabra sin página propia (`murcielago`) se busca con el buscador de
+  Wiktionary, que no tiene en cuenta los acentos. El nuevo ajuste
+  `general.accent_variants` (activo por omisión) lo desactiva. En `--json`,
+  las lenguas de esas otras páginas llevan la clave `"page"`.
 - La carpeta es un proyecto de uv (`pyproject.toml`, `uv.lock`): `uv
   sync`, y luego `uv run ./py-wk PALABRA`, `uv run tools/test.py`… El
   programa se sigue instalando solo desde sus paquetes, y solo necesita la

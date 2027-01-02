@@ -4,12 +4,12 @@ How py-wk was made
 *[Leer en español](DESCRIPCIÓN_es.md)*
 
 py-wk is a small program for reading the English Wiktionary
-(<https://en.wiktionary.org>) without a web browser.  You give it a word
-or an expression in any language, and it shows the whole Wiktionary
-entry, cleanly formatted, in the terminal or in a desktop window.
-Nicolas Vaughan made it in 2026.  It was called *py-wkt* at first and
-*py-wtk* up to 1.15; the current version is 1.21.  Here I explain how it
-was made, in twelve stages.
+(<https://en.wiktionary.org>) without a web browser.  You give it a word or
+an expression in any language, and it shows the whole Wiktionary entry,
+cleanly formatted, in the terminal or in a desktop window.  Nicolas Vaughan
+made it in 2026.  It was called *py-wkt* at first and *py-wtk* up to 1.15;
+the current version is 1.22.  Here I explain how it was made, in twelve
+stages.
 
 It is meant for people who look up words often: students and teachers
 of languages (Latin, Greek, Spanish, English ...), translators,
@@ -126,27 +126,26 @@ now shown without them, keeping its colours.
 5. Distribution
 ---------------
 
-py-wk needs Python 3.15 or later and nothing else, so
-it can be used from a zip or a clone of the repository, with three small
-launchers to link into the `PATH`.  For Linux there is also an AppImage,
-which carries its own Python: download, make it executable, run.  Since
-1.7 there is an RPM for Fedora as well, on Copr and, signed, with the
-releases: it uses the Python and Tk of the system, and puts the three
-programs in the `PATH` and the applications menu.  The AppImage's Tk is
-older (8.6) and ignores the scaling that the desktop gives to X11
-programs (`Xft.dpi`), so on a scaled hi-res display its window came out
-very small; since 1.7 the window reads that scaling itself.  The RPM's
-Tk (9) reads it, but it leaves the sizes of the fonts to fontconfig, and
-on one of my laptops, at 200%, a rule in my own fontconfig settings fixed
-its DPI at 96: the window and its controls were scaled, and the text in
-them was not.  Since 1.14 the window starts fontconfig with the usual
-configuration plus one rule that sets the DPI of the desktop, and keeps
-its size in pixels at 96 DPI, like the contents pane.  1.10 also
-came as a Flatpak, for any Linux (its runtime's Python has no Tk, so
-Tcl/Tk and Python's `_tkinter` were built into it), which was dropped
-afterwards.  A small module, `version.py`, is read before the rest of
-the program, and it stays readable by old versions of Python, so a
-Python that is too old gets a clear message instead of an error.
+py-wk needs Python 3.15 or later and nothing else, so it can be used from a
+zip or a clone of the repository, with three small launchers to link into
+the `PATH`.  For Linux there is also an AppImage, which carries its own
+Python: download, make it executable, run.  Since 1.7 there is an RPM for
+Fedora as well, on Copr and, signed, with the releases: it uses the Python
+and Tk of the system, and puts the three programs in the `PATH` and the
+applications menu.  The AppImage's Tk is older (8.6) and ignores the scaling
+that the desktop gives to X11 programs (`Xft.dpi`), so on a scaled
+high-resolution display its window came out very small; since 1.7 the window
+reads that scaling itself.  The RPM's Tk (9) reads it, but it leaves the
+sizes of the fonts to fontconfig, and on one of my laptops, at 200%, a rule
+in my own fontconfig settings fixed its DPI at 96: the window and its
+controls were scaled, and the text in them was not.  Since 1.14 the window
+starts fontconfig with the usual configuration plus one rule that sets the
+DPI of the desktop, and keeps its size in pixels at 96 DPI, like the
+contents pane.  1.10 also came as a Flatpak, for any Linux (its runtime's
+Python has no Tk, so Tcl/Tk and Python's `_tkinter` were built into it),
+which was dropped afterwards.  A small module, `version.py`, is read before
+the rest of the program, and it stays readable by old versions of Python, so
+a Python that is too old gets a clear message instead of an error.
 
 `py-wk-install.py` adds the programs, with their icon, to the
 applications menu in Linux, the Start menu in Windows or
@@ -257,19 +256,19 @@ never with mine.
 10. Copr first, and GitHub only
 -------------------------------
 
-A release used to go out in two places, GitHub and Codeberg, and the
-Copr build came almost at the end, so that a build which failed there
-left a tag and a release already published.  Now the source RPM goes to
-Copr first, and the script waits for it: only if Fedora builds it, and
-its tests pass there, does the tag go on and the rest follow.  The
-releases are now on GitHub only: the repository on Codeberg is no longer
-kept up to date, and the release script lost its Codeberg steps.  Two
-more places get each release now.  The `.deb` goes to the APT repository
-of my programs, with an index signed by the same key, so that Debian and
-Ubuntu can update py-wk with the rest of the system.  And `tools/zenodo.py` deposits the tree of the
-tag on Zenodo, signed, with its own DOI for each version.  The files of
-a release are made in `build/release/`, and `dist/` keeps only the
-newest RPM, zip and source tarball.
+A release used to go out in two places, GitHub and Codeberg, and the Copr
+build came almost at the end, so that a build which failed there left a tag
+and a release already published.  Now the source RPM goes to Copr first, and
+the script waits for it: only if Fedora builds it, and its tests pass there,
+does the tag go on and the rest follow.  The releases are now on GitHub
+only: the repository on Codeberg is no longer kept up to date, and the
+release script lost its Codeberg steps.  Two more places get each release
+now.  The `.deb` goes to the APT repository of my programs, with an index
+signed by the same key, so that Debian and Ubuntu can update py-wk with the
+rest of the system.  And `tools/zenodo.py` deposits the tree of the tag on
+Zenodo, signed, with its own DOI for each version.  The files of a release
+are made in `build/release/`, and `dist/` keeps only the newest RPM, zip and
+source tarball.
 
 11. Words without their accents
 -------------------------------
@@ -338,35 +337,34 @@ with only the published key.
 Testing
 -------
 
-The program was tested with Python 3.15, the oldest it supports, in
-Linux.  `tools/screenshots.py` runs the three
-programs as a user does (the window in light and dark mode), with
-settings and a cache of their own, and the screenshots of the README
-come from it; they were checked by eye, and in 1.6 they were taken
-again.  The `.deb` was checked in a Debian container (unstable): `dpkg`
-reads and installs it (forcing the Python dependency), the links in
-`/usr/bin` lead to the launchers, the modules are compiled, the launcher
-gives its message about the old Python, and the package is removed
+The program was tested with Python 3.15, the oldest it supports, in Linux.
+`tools/screenshots.py` runs the three programs as a user does (the window in
+light and dark mode), with settings and a cache of their own, and the
+screenshots of the README come from it; they were checked by eye, and in 1.6
+they were taken again.  The `.deb` was checked in a Debian container
+(unstable): `dpkg` reads and installs it (forcing the Python dependency),
+the links in `/usr/bin` lead to the launchers, the modules are compiled, the
+launcher gives its message about the old Python, and the package is removed
 without leaving anything; lintian finds only minor warnings (no manual
-pages, for instance).  There are 38 automated tests, all with
-unittest, run in parallel by `tools/test.py` (in the uv environment:
+pages, for instance).  There are 38 automated tests, all with unittest, run
+in parallel by `tools/test.py` (in the uv environment:
 `uv run tools/test.py`).  Three check that `pyproject.toml` and `uv.lock`
-have the version and the Python of the program.  Three are for the signing of a
-release: every file and `SHA256SUMS` are signed and verify with only the
-published key, a file changed after it was signed does not, nor does a
-signature checked with another key, and a missing file is reported.
-Four check that no control character of a page reaches the terminal or
-makes a link, and four that the AppImage build takes only files whose
-SHA-256 it expects (a changed file in the cache is downloaded again, a
-wrong one stops the build).  Twenty-two check `tools/zenodo.py` against a fake Zenodo that runs in the
-test: the deposit, its signatures, the metadata, and the upload as a new
-version.  Two check that `dist/` keeps only the newest zip and source
-tarball.  They use a key made in the test, never the author's.  The
+have the version and the Python of the program.  Three are for the signing
+of a release: every file and `SHA256SUMS` are signed and verify with only
+the published key, a file changed after it was signed does not, nor does a
+signature checked with another key, and a missing file is reported.  Four
+check that no control character of a page reaches the terminal or makes a
+link, and four that the AppImage build takes only files whose SHA-256 it
+expects (a changed file in the cache is downloaded again, a wrong one stops
+the build).  Twenty-two check `tools/zenodo.py` against a fake Zenodo that
+runs in the test: the deposit, its signatures, the metadata, and the upload
+as a new version.  Two check that `dist/` keeps only the newest zip and
+source tarball.  They use a key made in the test, never the author's.  The
 lookup of accent variants was checked by hand against Wiktionary, in the
 three programs: *apostrofo* (with a page and a "See also" line),
 *murcielago* (without a page) and *apóstrofo* (the other direction), with
-the setting on and off.  The repository has 99 files, about 14,400 lines
-of text; the package `pywk/` has about 5,700 lines of Python.
+the setting on and off.  The repository has 99 files, about 14,400 lines of
+text; the package `pywk/` has about 5,700 lines of Python.
 
 For installation and full usage instructions, see the
 [README](../README.md); the changes of each version are in

@@ -2,9 +2,9 @@
 
 *[Leer en español](README.es.md)*
 
-py-wk is a small program for consulting the
-[English Wiktionary](https://en.wiktionary.org) without opening the web browser. It
-comes in three flavours, and all of them use the same code inside:
+py-wk is a small program for consulting the [English Wiktionary](https://en.wiktionary.org)
+without opening the web browser. It comes in three flavours, and all of them use the same
+code inside:
 
 | Program      | What it is                                                   |
 |--------------|--------------------------------------------------------------|
@@ -65,7 +65,7 @@ out of sight, with settings of its own, and writes them to `docs/img/` (see
 
 **The easy way, in Linux:** download the AppImage of the latest release
 (`py-wk-v.VERSION-x86_64.AppImage`), make it executable and run it. It has its own Python
-inside, so you don't need to install anything:
+inside, so you do not need to install anything:
 
 ```sh
 chmod +x py-wk-v.*-x86_64.AppImage
@@ -131,7 +131,8 @@ same key; then `apt upgrade` brings each new version:
     $ sudo apt update && sudo apt install py-wk
 
 Or build it from the folder of the program, in any Linux (it needs only Python and git):
-`python3 packaging/build-deb.py` writes it into `build/deb/` and copies it to `build/release/`.
+`python3 packaging/build-deb.py` writes it into `build/deb/` and copies it to
+`build/release/`.
 
 **Checking a download.** Each release has these files besides the packages:
 
@@ -216,20 +217,20 @@ Options:
 | `-i`, `--interactive`   | then ask for more words, one per line, with options if you want; `Ctrl-D` ends |
 | `--json`                | output in JSON                                                   |
 | `--no-color`            | without colours (also respected: the `NO_COLOR` variable)        |
-| `--no-pager`            | don't use `less` for the long entries                            |
+| `--no-pager`            | do not use `less` for the long entries                            |
 | `--refresh`             | download the page again, without using the disk cache            |
 
 The options for the settings (see [Settings](#settings) below): `--settings`,
 `--configure`, `--set`, `--unset`, `--edit-settings` and `--clear-cache`.
 
 Section names are compared ignoring capital letters and numbers, so `etymology` matches
-"Etymology 1" and "Etymology 2". When the word doesn't exist, the program suggests similar
-words. When the entry is longer than the screen, it is opened in `less`
-(or in your `$PAGER`).
+“Etymology 1” and “Etymology 2”. When the word does not exist, the program suggests similar
+words. When the entry is longer than the screen, it is opened in `less` (or in your
+`$PAGER`).
 
 The links of the entry are hyperlinks: in the terminals that support them (most modern
 ones, and `less`) you can click them, usually with `Ctrl` pressed. Other pagers (such as
-`most` or `more`) can't show them, so in those the entry is shown without links. If your
+`most` or `more`) cannot show them, so in those the entry is shown without links. If your
 terminal shows them as stray characters, turn off the setting `cli.links`.
 
 The exit code is `0` if all is fine, `1` if nothing was found and `2` for network errors.
@@ -289,7 +290,7 @@ py-wk-gui rosa --dark --size 13       # dark and bigger only this time (--light 
   "Look up", "Copy" and "Select all".
 - An *Edit* menu with Cut, Copy and Paste (`Ctrl+X`, `Ctrl+C`, `Ctrl+V`): they act on the
   search box, the languages and the find box, and Copy also on the text selected in the
-  entry. What can't be done at the moment is greyed out.
+  entry. What cannot be done at the moment is greyed out.
 - Contents tree: click a section to go there; it follows you when you scroll.
 - Language selector with the languages of the current page; you can also write `en,la`.
 - Checkboxes to show or hide quotations and tables.
@@ -300,7 +301,7 @@ py-wk-gui rosa --dark --size 13       # dark and bigger only this time (--light 
 - Bigger and smaller text with `Ctrl++` and `Ctrl+-` (all the text of the window, not only
   the entry), and `Ctrl+0` for the usual size.
 - Settings window (`Ctrl+,`, the "⚙ Settings" button or *File → Settings…*).
-- The pages are loaded in the background, so the window doesn't freeze.
+- The pages are loaded in the background, so the window does not freeze.
 
 The text uses a monospace font, so that the tables of declensions and conjugations stay
 well aligned.
@@ -323,10 +324,10 @@ value; in the file, the ones left out appear commented, with their usual value, 
 setting has a comment that explains it. So you can also edit it by hand. If some value is
 not valid, the program tells you and uses the usual one.
 
-The programs write to the file only the settings that you change, over the file as it is
-at that moment: if the window and the terminal interface are open at the same time, one
-doesn't undo the changes of the other. Restoring the usual value of a setting removes it
-from the file. When the file is written again, your own comments are not kept.
+The programs write to the file only the settings that you change, over the file as it is at
+that moment: if the window and the terminal interface are open at the same time, one does
+not undo the changes of the other. Restoring the usual value of a setting removes it from
+the file. When the file is written again, your own comments are not kept.
 
 (Earlier versions were called **py-wtk** and, before them, **py-wkt**. If you used them,
 their settings move once to the new folder: the `config.toml` of `~/.config/py-wtk/` or, if
@@ -338,7 +339,7 @@ What you can change:
 
 | Setting                         | Default | What it does                                     |
 |---------------------------------|---------|--------------------------------------------------|
-| `general.languages`             | `all`   | languages shown when you don't give `-l`         |
+| `general.languages`             | `all`   | languages shown when you do not give `-l`         |
 | `general.preferred_languages`   | (empty) | these languages go first, e.g. `la, en`          |
 | `general.show_quotations`       | `true`  | the dated quotations under the definitions       |
 | `general.show_tables`           | `true`  | declension and conjugation tables                |
@@ -373,15 +374,12 @@ What you can change:
 Ways to change them:
 
 - **Command line:**
-  ```sh
-  py-wk --settings                         # list all, with the actual values
-  py-wk --configure                        # small interactive menu
-  py-wk --set general.languages=la,en      # change one (repeatable)
-  py-wk --set preferred_languages=la       # the section can be omitted if not ambiguous
-  py-wk --unset general.languages          # back to the default
-  py-wk --edit-settings                    # open the file in $VISUAL / $EDITOR
-  py-wk --clear-cache                      # delete the pages kept on disk
-  ```
+  ```sh py-wk --settings                         # list all, with the actual values py-wk
+  --configure                        # small interactive menu py-wk --set
+  general.languages=la,en      # change one (repeatable) py-wk --set preferred_languages=la       #
+  the section can be omitted if not ambiguous py-wk --unset general.languages          #
+  back to the default py-wk --edit-settings                    # open the file in $VISUAL /
+  $EDITOR py-wk --clear-cache                      # delete the pages kept on disk ```
 - **Terminal interface:** press `S`. Enter changes the selected setting (true/false and
   the choices change directly, the others ask for the value), `d` restores the default,
   `Esc` closes. The changes are saved at once.
@@ -464,14 +462,16 @@ make the icons. They are not in the bundles.
 | `tools/icons.py`           | makes all the icons again from `icons/py-wk.svg`: the PNGs, the Linux, macOS and Windows icons. Each size is drawn by Inkscape (also as a Flatpak) from the SVG; the `.icns` and the `.ico` are put together with Pillow. `--dry-run` only shows how Inkscape would be run. |
 
 The RPM is made by `packaging/build-rpm.sh` from `packaging/py-wk.spec`, into `build/rpm/`.
-`--sign` signs it with the project's key only (`SIGNING_KEY` in the script; `--sign=KEY` for
-another one), and stops if that key is not in the machine's keyring. The releases are all
-signed with the author's key, fingerprint `8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948`; a copy of the public key is in
+`--sign` signs it with the project's key only (`SIGNING_KEY` in the script; `--sign=KEY`
+for another one), and stops if that key is not in the machine's keyring. The releases are
+all signed with the author's key, fingerprint
+`8187 0643 CA22 1AF9 0C30 554E BE68 32CD 3599 4948`; a copy of the public key is in
 `packaging/RPM-GPG-KEY-py-wk`; `packaging/COPR.org` explains how it is published on Copr.
 
-The `.deb` is made by `packaging/build-deb.py`, into `build/deb/` (and copied to `build/release/`),
-with nothing but the Python standard library, so it can be built in Fedora too. It installs
-the same files as the RPM. `--sign` adds a detached signature (`.deb.asc`) with the same key.
+The `.deb` is made by `packaging/build-deb.py`, into `build/deb/` (and copied to
+`build/release/`), with nothing but the Python standard library, so it can be built in
+Fedora too. It installs the same files as the RPM. `--sign` adds a detached signature
+(`.deb.asc`) with the same key.
 
 The version is in `pywk/__init__.py` and in `pyproject.toml` (then `uv lock`, for
 `uv.lock`; a test checks that the three agree), and that of the RPM in

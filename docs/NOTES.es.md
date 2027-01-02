@@ -1,5 +1,10 @@
 # Notas de las versiones
 
+## 1.22
+
+**Documentación.** La documentación, revisada en español y en inglés: redacción más llana,
+comillas “ ” en español, y usted para quien la lee. El programa funciona como en la 1.21.
+
 ## 1.21
 
 **Páginas más seguras en la terminal.** Los caracteres de control que pudiera traer una
@@ -45,15 +50,16 @@ Copr y espera la construcción, de modo que si falla no se pone la etiqueta ni s
 nada. Cada versión se publica también en Zenodo, con un depósito del árbol de la etiqueta,
 firmado, y el `.deb` entra en el repositorio APT de mis programas (github.com/nivaca/apt),
 cuyo índice va firmado con la misma clave. Los archivos de una versión se hacen y se firman
-en `build/release/`; `dist/` guarda solo el RPM, el zip y el tar.gz del código más recientes.
+en `build/release/`; `dist/` guarda solo el RPM, el zip y el tar.gz del código más
+recientes.
 
 ## 1.18
 
-**Cada versión firmada.** Además del RPM, cada archivo publicado (el zip, el AppImage, el
+**Cada versión firmada.** Además del RPM, cada archivo publicado (el zip, la AppImage, el
 `.deb`) va ahora con su firma (`.asc`), con `SHA256SUMS` y su firma, y con la clave pública
-(`RPM-GPG-KEY-py-wk`); la etiqueta de la versión también va firmada. Cada firma se comprueba
-con la clave publicada antes de publicar nada, y el README explica cómo comprobar una
-descarga. `tools/release.py` hace ahora siempre el RPM firmado (`--no-rpm` lo omite).
+(`RPM-GPG-KEY-py-wk`); la etiqueta de la versión también va firmada. Cada firma se
+comprueba con la clave publicada antes de publicar nada, y el README explica cómo comprobar
+una descarga. `tools/release.py` hace ahora siempre el RPM firmado (`--no-rpm` lo omite).
 
 ## 1.17
 
@@ -87,8 +93,8 @@ py-wtk. Quien lo haya instalado desde Copr debe cambiar de repositorio:
 ## 1.15
 
 **Las licencias del software que usa.** `docs/LICENCIAS_es.md` (en inglés,
-`docs/LICENSES.md`) enumera el software libre que py-wtk usa o lleva en el AppImage, con
-su función y su licencia, y las herramientas con que se hace py-wtk. Los README remiten a
+`docs/LICENSES.md`) enumera el software libre que py-wtk usa o lleva en la AppImage, con su
+función y su licencia, y las herramientas con que se hace py-wtk. Los README remiten a
 ella, y el RPM la incluye entre sus documentos.
 
 **Un registro de cambios.** `CHANGELOG_es.md` (en inglés, `CHANGELOG.md`) recoge los
@@ -111,7 +117,7 @@ es ahora nicolasvaughan@proton.me.
 
 ## 1.13
 
-**Python 3.15 o posterior.** py-wtk necesita ahora Python 3.15 (antes, 3.13). El AppImage
+**Python 3.15 o posterior.** py-wtk necesita ahora Python 3.15 (antes, 3.13). La AppImage
 lleva su propio Python 3.15. El RPM se construye para Fedora 45 y posteriores, que lo
 tienen; Fedora 44, cuyo Python es 3.14, ya no se construye, y se queda con la versión que
 tiene.
@@ -119,13 +125,13 @@ tiene.
 ## 1.12
 
 **Python 3.13 o posterior.** py-wtk necesita ahora Python 3.13 (antes, 3.11), como los
-demás programas del autor. El AppImage lleva su propio Python 3.13 y todas las Fedora
+demás programas del autor. La AppImage lleva su propio Python 3.13 y todas las Fedora
 compatibles tienen uno más reciente, así que solo afecta a quien use el zip con un Python
 más antiguo.
 
 ## 1.11
 
-**Ya no hay Flatpak.** Las versiones vuelven a traer solo el zip, el AppImage y el RPM: el
+**Ya no hay Flatpak.** Las versiones vuelven a traer solo el zip, la AppImage y el RPM: el
 Flatpak de la 1.10 ya no se hace, y también se quitó de esa versión.
 
 **Documentación más llana.** Los README, las descripciones, estas notas y los comentarios
@@ -153,10 +159,10 @@ panel tiene además el ancho que le corresponde.
 
 ## 1.9
 
-**La interfaz de terminal arranca en el AppImage.** El Python del AppImage no podía leer
+**La interfaz de terminal arranca en la AppImage.** El Python de la AppImage no podía leer
 cómo se describen la mayoría de las terminales (las de 256 colores, como en Fedora y en
-Debian 12 y posteriores), y `py-wtk-tui` se detenía en seguida con “setupterm: could not
-find terminal”. Ahora el AppImage lleva esas descripciones en una forma que puede leer.
+Debian 12 y posteriores), y `py-wtk-tui` se detenía enseguida con “setupterm: could not
+find terminal”. Ahora la AppImage lleva esas descripciones en una forma que puede leer.
 
 ## 1.8
 
@@ -175,7 +181,7 @@ un RPM anterior de una versión publicada, importa la clave nueva una vez:
 ## 1.7
 
 **La ventana sigue la escala del escritorio en pantallas de alta resolución.** Con el
-escritorio escalado (por ejemplo al 200 % en Plasma), la ventana del AppImage salía muy
+escritorio escalado (por ejemplo al 200 % en Plasma), la ventana de la AppImage salía muy
 pequeña: su Tk no hacía caso de la escala que el escritorio da a los programas X11
 (`Xft.dpi`). Ahora la ventana la lee, y el texto y el tamaño de la ventana crecen con ella.
 
@@ -221,8 +227,8 @@ mismo el mensaje de una lengua que la página no tiene. En la ventana, “Open i
 “Clear disk cache” dicen ahora en la línea de estado lo que han hecho. En la línea de
 comandos, un error de red al buscar (`-s`) da un mensaje claro.
 
-**Instalador.** `py-wtk-install.py --only-gui` añade solo la ventana (`py-wtk (GUI)`) al menú
-de aplicaciones; si una ejecución anterior añadió la versión de terminal y la línea de
+**Instalador.** `py-wtk-install.py --only-gui` añade solo la ventana (`py-wtk (GUI)`) al
+menú de aplicaciones; si una ejecución anterior añadió la versión de terminal y la línea de
 comandos, sus entradas se quitan.
 
 **Por dentro.** El código que cada uno de los tres programas tenía por su cuenta (el
@@ -261,7 +267,7 @@ existen, las notas al pie y los enlaces de edición no son activos.
 - **Línea de comandos (`py-wtk`):** los enlaces son hipervínculos (OSC 8), en los que se
   puede hacer clic en la mayoría de las terminales modernas y en `less`. Solo con colores,
   de modo que `--json`, `--no-color` y la salida hacia otros programas no cambian. Nuevo
-  ajuste `cli.links` (activado por defecto), para desactivarlos en las terminales que los
+  ajuste `cli.links` (activado por omisión), para desactivarlos en las terminales que los
   muestran como caracteres extraños.
 
 El texto de las entradas es el mismo que antes.
@@ -281,5 +287,5 @@ emulador de terminal falta), lo dice, en lugar de fallar con un error de curses.
 ## 1.0
 
 Primera versión del nuevo py-wtk: la línea de comandos, la interfaz de terminal y la
-ventana, con los ajustes compartidos entre ellos, la caché en disco, el zip y el AppImage, y
-`py-wtk-install.py` para añadir los programas al menú de aplicaciones.
+ventana, con los ajustes compartidos entre ellos, la caché en disco, el zip y la AppImage,
+y `py-wtk-install.py` para añadir los programas al menú de aplicaciones.
