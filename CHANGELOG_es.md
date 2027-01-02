@@ -13,7 +13,7 @@ de `docs/NOTES.md`, que no dan fechas.
 
 ## 1.22 — 2027-01-01
 
-- La documentación, revisada en español y en inglés: redacción más llana, y
+- La documentación, revisada en español y en inglés: redacción más sucinta, y
   comillas “ ” en español.
 - El README en español trata de usted a quien lo lee.
 
