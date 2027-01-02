@@ -5,7 +5,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-wk
-Version:        1.21
+Version:        1.22
 Release:        1%{?dist}
 Summary:        Look up words in the English Wiktionary
 
@@ -102,6 +102,9 @@ PYTHONPATH=%{buildroot}%{_datadir}/%{name} %{python3} -c \
 %{_datadir}/icons/hicolor/*/apps/py-wk.*
 
 %changelog
+* Fri Jan 01 2027 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.22-1
+- Documentation revised in English and Spanish
+
 * Tue Dec 29 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.21-1
 - Control characters of a page dropped when it is read; the AppImage built from
   pinned files checked by their SHA-256
